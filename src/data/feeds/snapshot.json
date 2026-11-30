@@ -6,6 +6,14 @@
   },
   "entries": [
     {
+      "id": "http://brunocapuano.wordpress.com/?p=43811",
+      "title": "📷 Two cameras, one window: Webcam Viewer 0.5 for New Year, New Bot",
+      "url": "https://brunocapuano.wordpress.com/2026/11/29/%f0%9f%93%b7-two-cameras-one-window-webcam-viewer-0-5-for-new-year-new-bot/",
+      "publishedAt": "2026-11-29T20:11:37.000Z",
+      "summary": "Sometimes, the missing piece in a robot demo is not another AI model. It is a simple way to show what is happening on the desk. 🤖 While working on New Year, New Bot, I wanted t...",
+      "source": "blog"
+    },
+    {
       "id": "http://brunocapuano.wordpress.com/?p=43799",
       "title": "Foundry Local 0.5.0: native sessions behind your .NET agent",
       "url": "https://brunocapuano.wordpress.com/2026/11/19/foundry-local-0-5-0-native-sessions-behind-your-net-agent/",
@@ -19,14 +27,6 @@
       "url": "https://brunocapuano.wordpress.com/2026/11/16/can-a-small-fine-tuned-model-help-github-copilot-understand-my-robots-firmware/",
       "publishedAt": "2026-11-16T19:53:51.000Z",
       "summary": "I’m building New Year, New Bot, a project where AI, .NET, GitHub, and a tiny StackChan robot come together. And because apparently building a robot wasn’t enough, I decided to t...",
-      "source": "blog"
-    },
-    {
-      "id": "http://elbruno.com/?p=43780",
-      "title": "Local AI in GitHub Copilot: plenty of RAM, still out of memory?",
-      "url": "https://brunocapuano.wordpress.com/2026/11/04/local-ai-in-github-copilot-plenty-of-ram-still-out-of-memory/",
-      "publishedAt": "2026-11-04T18:38:52.000Z",
-      "summary": "I tried running MAI Code 1.1 Flash locally in the GitHub Copilot desktop app. A 52 GB model, four NVIDIA Tesla T4 GPUs, and hundreds of GB of system RAM. Should be easy, right?...",
       "source": "blog"
     },
     {
@@ -121,7 +121,7 @@
     }
   ],
   "fetchedAt": {
-    "blog": "2026-11-20T15:24:07.655Z",
+    "blog": "2026-11-30T19:03:24.612Z",
     "podcast": "2026-11-27T16:36:09.469Z",
     "repositories": "2026-11-24T17:38:39.683Z",
     "youtube": "2026-11-27T16:36:10.346Z"
