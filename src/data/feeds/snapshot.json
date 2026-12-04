@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/184794675",
+      "title": "NTN 606 - XBOX CLI: La Consola Llega a la Consola",
+      "url": "https://www.ivoox.com/ntn-606-xbox-cli-la-consola-audios-mp3_rf_184794675_1.html",
+      "publishedAt": "2026-12-03T14:55:48.000Z",
+      "summary": "⌨️ ¡Express y bien geek! XBOX lanzó su CLI en public preview • Scripts y agentes de IA con xbox --skill • ️ Consolas retail como devkit y playtests de hasta 10.000 jugadores • X...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/184740376",
       "title": "NTN 605 - Células, robots y un Amazon open weight",
       "url": "https://www.ivoox.com/ntn-605-celulas-robots-y-audios-mp3_rf_184740376_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-604-demandas-racks-sabotajes-audios-mp3_rf_184608874_1.html",
       "publishedAt": "2026-11-30T20:05:24.000Z",
       "summary": "️ ¡10 minutos de noticias IA! • OpenAI vs Apple • IA que mejora a la IA • ¿Claude sabotea? • ️ Blackwell en Shanghái • ️ Bélgica frena a Google https://www.ithinkdiff.com/openai...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/184487719",
-      "title": "NTN 603 - ⚙️ Viernes técnico: un motor que no duerme",
-      "url": "https://www.ivoox.com/ntn-603-viernes-tecnico-motor-audios-mp3_rf_184487719_1.html",
-      "publishedAt": "2026-11-27T14:41:20.000Z",
-      "summary": "️ ¡Vuelven los viernes técnicos a NTN! Y gracias por escucharnos Jon Hoyt (GitHub) quemó su primer motor de agentes y lo rehízo: SQLite, worktrees, watchdogs y un revisor indepe...",
       "source": "podcast"
     },
     {
@@ -122,7 +122,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-11-30T19:03:24.612Z",
-    "podcast": "2026-12-03T07:06:44.529Z",
+    "podcast": "2026-12-04T14:45:27.162Z",
     "repositories": "2026-12-03T07:06:46.656Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
