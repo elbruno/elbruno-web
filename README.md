@@ -118,6 +118,8 @@ Home and Speaking show upcoming events and selected past appearances, plus a
 link to the complete curated directory. New historical candidates are reviewed
 locally before any publication. The owner approved the expanded catalogue and
 reviewed changes for GitHub and the existing Azure site on November 17, 2026.
+Event cards may include multiple optimized local photos with dimensions and
+English and Spanish descriptions in `src/data/events.ts`.
 
 ## Implementation milestones
 

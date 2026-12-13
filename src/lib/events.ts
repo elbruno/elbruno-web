@@ -1,6 +1,12 @@
 import type { Locale } from '../i18n';
 
 export type EventType = 'conference' | 'livestream' | 'collaboration';
+export type EventPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: Record<Locale, string>;
+};
 export type Appearance = {
   id: string;
   title: string;
@@ -13,6 +19,7 @@ export type Appearance = {
   videoUrl?: string;
   recordingScope?: 'event';
   resourcesUrl?: string;
+  photos?: EventPhoto[];
   summary: Record<Locale, string>;
   featured?: boolean;
 } & ({ precision: 'date' } | { precision: 'time'; end: string });
@@ -104,6 +111,20 @@ export function validateEvents(events: readonly Appearance[]) {
       const url = new URL(value);
       if (url.protocol !== 'https:' || url.username || url.password)
         throw new Error(`Invalid public event link: ${event.id}`);
+    }
+    for (const photo of event.photos ?? []) {
+      if (
+        !/^\/images\/events\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.(?:webp|jpe?g|png)$/.test(
+          photo.src,
+        ) ||
+        !Number.isSafeInteger(photo.width) ||
+        photo.width <= 0 ||
+        !Number.isSafeInteger(photo.height) ||
+        photo.height <= 0 ||
+        !photo.alt.en.trim() ||
+        !photo.alt.es.trim()
+      )
+        throw new Error(`Invalid event photo: ${event.id}`);
     }
   }
 }

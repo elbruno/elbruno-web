@@ -181,6 +181,17 @@ export const events: Appearance[] = [
       en: 'Bruno Capuano spoke about improving agent quality and reducing costs with Microsoft Foundry and GitHub Copilot at Jaarbeurs in Utrecht, Netherlands.',
       es: 'Bruno Capuano habló sobre cómo mejorar la calidad y reducir el costo de los agentes con Microsoft Foundry y GitHub Copilot en Jaarbeurs, Utrecht, Países Bajos.',
     },
+    photos: [
+      {
+        src: '/images/events/frontier-tour-utrecht.webp',
+        width: 1200,
+        height: 900,
+        alt: {
+          en: 'Bruno takes a selfie from the stage with the audience at Microsoft Frontier Tour Utrecht.',
+          es: 'Bruno se toma una selfie desde el escenario con el público de Microsoft Frontier Tour Utrecht.',
+        },
+      },
+    ],
     featured: true,
   },
   ...foundrySeries.sessions.map((session) => ({

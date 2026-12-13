@@ -97,3 +97,29 @@ test('public catalogue rejects duplicates, bad dates and non-public links', () =
   assert.throws(() => validateEvents([{ ...future, url: 'http://example.com/' }]), /link/);
   assert.equal(future.videoUrl, undefined);
 });
+
+test('event photos support multiple local images with dimensions and localized descriptions', () => {
+  const photo = events.find((event) => event.id === 'frontier-tour-utrecht')!.photos![0];
+  assert.doesNotThrow(() =>
+    validateEvents([
+      { ...future, photos: [photo, { ...photo, src: '/images/events/second.jpg' }] },
+    ]),
+  );
+  assert.throws(
+    () => validateEvents([{ ...future, photos: [{ ...photo, src: '//example.com/photo.jpg' }] }]),
+    /Invalid event photo/,
+  );
+  assert.throws(
+    () =>
+      validateEvents([{ ...future, photos: [{ ...photo, src: '/images/events/../photo.jpg' }] }]),
+    /Invalid event photo/,
+  );
+  assert.throws(
+    () => validateEvents([{ ...future, photos: [{ ...photo, width: 0 }] }]),
+    /Invalid event photo/,
+  );
+  assert.throws(
+    () => validateEvents([{ ...future, photos: [{ ...photo, alt: { ...photo.alt, es: ' ' } }] }]),
+    /Invalid event photo/,
+  );
+});

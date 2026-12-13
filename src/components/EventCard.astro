@@ -46,6 +46,22 @@ const zone =
     {text.eventStatus[eventStatus(event)]}
   </p>
   <p>{event.summary[locale]}</p>
+  {event.photos && event.photos.length > 0 && (
+    <div class="event-photos">
+      {event.photos.map((photo) => (
+        <a href={photo.src}>
+          <img
+            src={photo.src}
+            alt={photo.alt[locale]}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ))}
+    </div>
+  )}
   <div class="actions">
     {event.url !== event.videoUrl && (
       <a class="small-link" href={event.url}>

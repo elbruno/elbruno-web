@@ -2,6 +2,37 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { events } from '../../src/data/events';
 
+test('event cards show available photos with localized descriptions on all event pages', async ({
+  page,
+}) => {
+  const picturedEvents = events.filter((event) => event.photos?.length);
+  expect(picturedEvents.length).toBeGreaterThan(0);
+  for (const locale of ['en', 'es'] as const) {
+    const prefix = locale === 'en' ? '/' : '/es/';
+    for (const path of ['', 'speaking/', 'events/']) {
+      await page.goto(`${prefix}${path}`);
+      for (const event of picturedEvents) {
+        const card = page.locator(`[data-event-id="${event.id}"]`);
+        if (!(await card.count())) continue;
+        const photos = card.locator('.event-photos img');
+        await expect(photos).toHaveCount(event.photos!.length);
+        for (const [index, photo] of event.photos!.entries()) {
+          const image = photos.nth(index);
+          await expect(image).toHaveAttribute('src', photo.src);
+          await expect(image).toHaveAttribute('alt', photo.alt[locale]);
+          await expect(image.locator('..')).toHaveAttribute('href', photo.src);
+          await image.scrollIntoViewIfNeeded();
+          await expect
+            .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+            .toBe(photo.width);
+        }
+      }
+      for (const event of events.filter((entry) => !entry.photos?.length))
+        await expect(page.locator(`[data-event-id="${event.id}"] .event-photos`)).toHaveCount(0);
+    }
+  }
+});
+
 test('bilingual event filters compose, announce empty selections and preserve language navigation', async ({
   page,
 }) => {
