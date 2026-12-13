@@ -54,18 +54,16 @@ const pastHighlights = selectEvents(
       <a href={botSeries.url}>{botSeries.title}</a> · {botSeries.summary[locale]}
     </p>
   </div>
-  {
-    pastHighlights.length > 0 && (
-      <section class="event-group" aria-labelledby="past-highlights-heading">
-        <h3 id="past-highlights-heading">{text.pastEvents}</h3>
-        <div class="events-grid">
-          {pastHighlights.map((event) => (
-            <EventCard event={event} locale={locale} heading="h4" />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {pastHighlights.length > 0 && (
+    <section class="event-group" aria-labelledby="past-highlights-heading">
+      <h3 id="past-highlights-heading">{text.pastEvents}</h3>
+      <div class="events-grid">
+        {pastHighlights.map((event) => (
+          <EventCard event={event} locale={locale} heading="h4" />
+        ))}
+      </div>
+    </section>
+  )}
   <p class="stream-timezone">{text.streamsTimezone}</p>
 </section>
 
