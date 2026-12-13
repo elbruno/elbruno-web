@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-12T22:02:54.084Z",
-  "sourceUpdatedAt": "2026-12-12T02:27:17.473Z",
-  "repositorySourceUpdatedAt": "2026-12-12T02:27:17.473Z",
+  "fetchedAt": "2026-12-13T21:26:41.134Z",
+  "sourceUpdatedAt": "2026-12-13T01:09:37.317Z",
+  "repositorySourceUpdatedAt": "2026-12-13T01:09:37.317Z",
   "packages": [
     {
       "packageId": "ElBruno.LocalEmbeddings",
       "version": "1.6.9",
-      "totalDownloads": 29385,
+      "totalDownloads": 29437,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/elbruno.localembeddings",
@@ -15,7 +15,7 @@
     {
       "packageId": "ElBruno.LocalLLMs",
       "version": "0.24.3",
-      "totalDownloads": 7646,
+      "totalDownloads": 7650,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.LocalLLMs",
@@ -24,7 +24,7 @@
     {
       "packageId": "ElBruno.Text2Image",
       "version": "1.7.3",
-      "totalDownloads": 8395,
+      "totalDownloads": 8431,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.Text2Image",
@@ -33,7 +33,7 @@
     {
       "packageId": "ElBruno.MarkItDotNet",
       "version": "0.9.5",
-      "totalDownloads": 68943,
+      "totalDownloads": 69252,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.MarkItDotNet",
@@ -42,7 +42,7 @@
     {
       "packageId": "ElBruno.HuggingFace.Downloader",
       "version": "1.6.3",
-      "totalDownloads": 38795,
+      "totalDownloads": 38849,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.HuggingFace.Downloader",
@@ -51,7 +51,7 @@
     {
       "packageId": "ElBruno.Speech.Abstractions",
       "version": "1.6.4",
-      "totalDownloads": 5606,
+      "totalDownloads": 5617,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.Speech",

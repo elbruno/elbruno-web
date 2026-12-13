@@ -6,6 +6,14 @@
   },
   "entries": [
     {
+      "id": "http://brunocapuano.wordpress.com/?p=43817",
+      "title": "Typed AI decisions in .NET with Microsoft.Extensions.AI",
+      "url": "https://brunocapuano.wordpress.com/2026/12/13/typed-ai-decisions-in-net-with-microsoft-extensions-ai/",
+      "publishedAt": "2026-12-13T14:04:54.000Z",
+      "summary": "Turn a support ticket into a C# enum, a probability, and a rubric score with AsIDecisionClient(). Try the complete example with Ollama or offline.",
+      "source": "blog"
+    },
+    {
       "id": "http://brunocapuano.wordpress.com/?p=43811",
       "title": "📷 Two cameras, one window: Webcam Viewer 0.5 for New Year, New Bot",
       "url": "https://brunocapuano.wordpress.com/2026/11/29/%f0%9f%93%b7-two-cameras-one-window-webcam-viewer-0-5-for-new-year-new-bot/",
@@ -22,12 +30,12 @@
       "source": "blog"
     },
     {
-      "id": "http://brunocapuano.wordpress.com/?p=43789",
-      "title": "Can a Small Fine-Tuned Model Help GitHub Copilot Understand My Robot’s Firmware?",
-      "url": "https://brunocapuano.wordpress.com/2026/11/16/can-a-small-fine-tuned-model-help-github-copilot-understand-my-robots-firmware/",
-      "publishedAt": "2026-11-16T19:53:51.000Z",
-      "summary": "I’m building New Year, New Bot, a project where AI, .NET, GitHub, and a tiny StackChan robot come together. And because apparently building a robot wasn’t enough, I decided to t...",
-      "source": "blog"
+      "id": "https://www.ivoox.com/185289128",
+      "title": "NTN 610 - IA 2027: las 10 predicciones, parte 1",
+      "url": "https://www.ivoox.com/ntn-610-ia-2027-10-audios-mp3_rf_185289128_1.html",
+      "publishedAt": "2026-12-13T19:55:32.000Z",
+      "summary": "¡Arrancan las predicciones de IA para 2027! Parte 1 de 2: Agentes que abren la mitad de los PRs Apps descartables vs. SaaS El modelo importa menos que el harness Humanoides busc...",
+      "source": "podcast"
     },
     {
       "id": "https://www.ivoox.com/185230454",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-608-agent-swarms-mas-agentes-audios-mp3_rf_185104614_1.html",
       "publishedAt": "2026-12-09T10:39:17.000Z",
       "summary": "¡Episodio express sobre agent swarms! • Las 4 piezas: coordinador, workers aislados, pizarra compartida y verificador • Hearsay-II (1976): la pizarra original • ¿El doble de ráp...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/184918814",
-      "title": "NTN 607 - A2UI: el agente propone, tu app dispone",
-      "url": "https://www.ivoox.com/ntn-607-a2ui-agente-propone-audios-mp3_rf_184918814_1.html",
-      "publishedAt": "2026-12-07T06:30:00.000Z",
-      "summary": "¿Y si tu agente te arma la pantalla en vez de tirarte un muro de texto? Hoy: A2UI, el protocolo abierto de Google para UI generativa. • JSON declarativo + catálogo de componente...",
       "source": "podcast"
     },
     {
@@ -121,8 +121,8 @@
     }
   ],
   "fetchedAt": {
-    "blog": "2026-11-30T19:03:24.612Z",
-    "podcast": "2026-12-11T23:22:51.181Z",
+    "blog": "2026-12-13T21:26:39.679Z",
+    "podcast": "2026-12-13T21:26:40.088Z",
     "repositories": "2026-12-08T18:14:22.826Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
