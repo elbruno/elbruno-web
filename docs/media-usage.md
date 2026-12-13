@@ -12,8 +12,12 @@ The source masters are preserved. Public download copies retain their original p
 
 Bruno supplied the Utrecht Frontier Tour audience selfie for the event card on
 December 13, 2026. `public/images/events/frontier-tour-utrecht.webp` is a resized
-derivative with embedded metadata removed. This approval does not extend to
-other event photos or third-party LinkedIn images.
+derivative with embedded metadata removed.
+
+On December 13, Bruno supplied the three Prompteando Data images and three .NET
+Conf Lima images for their event cards. Their WebP derivatives in
+`public/images/events/` retain the supplied compositions and omit embedded
+metadata. This approval does not extend to other event photos.
 
 The six English and Spanish extended biographies are unapproved drafts in the source and editorial checklist. They are not served on the website or included in the Speaker Kit archive; the repository is public, so the draft files remain publicly readable. The short website introduction also needs owner review before being treated as final event copy. No CV, career timeline, personal email or event-specific contact form is provided. Use the public LinkedIn profile linked from the Speaker Kit for organizer inquiries.
 

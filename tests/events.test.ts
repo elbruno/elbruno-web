@@ -41,7 +41,9 @@ test('directory sorts upcoming chronologically and archive newest first with com
       'new-year-new-bot-1',
       'dotnetconf-mississauga',
       'new-year-new-bot-2',
+      'prompteando-data-2026',
       'foundry-04',
+      'netconf-lima-2026',
       'new-year-new-bot-3',
       'frontier-tour-utrecht',
       'frontier-tour-toronto',
@@ -67,6 +69,11 @@ test('Toronto is upcoming and Utrecht leads the archive after the December tour 
   );
   const past = selectEvents(events, { view: 'past' }, afterUtrecht);
   assert.equal(past[0].id, 'frontier-tour-utrecht');
+  assert.deepEqual(
+    past.slice(0, 3).map((event) => event.id),
+    ['frontier-tour-utrecht', 'new-year-new-bot-3', 'netconf-lima-2026'],
+  );
+  assert.ok(past.some((event) => event.id === 'prompteando-data-2026'));
   assert.ok(past.some((event) => event.id === 'standup-copilot-cli-sdk'));
   assert.ok(past.some((event) => event.id === 'dotnetconf-mississauga'));
   assert.ok(!past.some((event) => event.id.startsWith('dotnetconf-brk')));

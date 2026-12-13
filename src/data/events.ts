@@ -194,6 +194,96 @@ export const events: Appearance[] = [
     ],
     featured: true,
   },
+  {
+    id: 'netconf-lima-2026',
+    title: 'Keynote: Novedades de .NET 11',
+    start: '2026-12-05',
+    precision: 'date',
+    type: 'conference',
+    language: 'es',
+    series: '.NET Conf 2026 Lima',
+    url: 'https://github.com/MyBotsLatam/net-conf-2026-lima',
+    summary: {
+      en: 'Bruno opened .NET Conf 2026 Lima with a keynote on .NET 11, C# and AI.',
+      es: 'Bruno abrió .NET Conf 2026 Lima con una keynote sobre .NET 11, C# e IA.',
+    },
+    photos: [
+      {
+        src: '/images/events/netconf-lima-01.webp',
+        width: 1200,
+        height: 675,
+        alt: {
+          en: 'Group photo of the .NET Conf 2026 Lima community at UPC San Miguel.',
+          es: 'Foto grupal de la comunidad de .NET Conf 2026 Lima en la UPC San Miguel.',
+        },
+      },
+      {
+        src: '/images/events/netconf-lima-02.webp',
+        width: 1200,
+        height: 675,
+        alt: {
+          en: "Bruno's opening keynote on .NET 11 at .NET Conf 2026 Lima.",
+          es: 'Keynote de apertura de Bruno sobre .NET 11 en .NET Conf 2026 Lima.',
+        },
+      },
+      {
+        src: '/images/events/netconf-lima-03.webp',
+        width: 1200,
+        height: 675,
+        alt: {
+          en: 'A collage of speakers, attendees and community moments at .NET Conf 2026 Lima.',
+          es: 'Un collage de ponentes, asistentes y momentos de la comunidad en .NET Conf 2026 Lima.',
+        },
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'prompteando-data-2026',
+    title: 'Menos ruido, más acción: tu camino hacia el desarrollo con IA',
+    start: '2026-12-02',
+    precision: 'date',
+    type: 'livestream',
+    language: 'es',
+    series: 'Prompteando Data',
+    url: 'https://whatido.tech/e/632786ba-c970-43a2-8cd4-c6dda816fbd5',
+    videoUrl: 'https://www.youtube.com/watch?v=hGVMeu27JAA',
+    recordingScope: 'event',
+    summary: {
+      en: 'Bruno joined CheCopilot, STEAM Girls Club and whatIDO_ to talk about building with AI and demonstrate a desk robot.',
+      es: 'Bruno acompañó a CheCopilot, STEAM Girls Club y whatIDO_ para hablar sobre desarrollo con IA y mostrar un robot de escritorio.',
+    },
+    photos: [
+      {
+        src: '/images/events/checopilot-01.webp',
+        width: 800,
+        height: 999,
+        alt: {
+          en: 'Prompteando Data livestream introduction with CheCopilot, STEAM Girls and whatIDO_.',
+          es: 'Presentación del stream Prompteando Data con CheCopilot, STEAM Girls y whatIDO_.',
+        },
+      },
+      {
+        src: '/images/events/checopilot-02.webp',
+        width: 800,
+        height: 1000,
+        alt: {
+          en: 'Bruno presents Menos ruido, más acción during the Prompteando Data livestream.',
+          es: 'Bruno presenta Menos ruido, más acción durante el stream Prompteando Data.',
+        },
+      },
+      {
+        src: '/images/events/checopilot-03.webp',
+        width: 800,
+        height: 1000,
+        alt: {
+          en: 'A live demo of AI agents and desk robots during Prompteando Data.',
+          es: 'Una demostración en vivo de agentes de IA y robots de escritorio en Prompteando Data.',
+        },
+      },
+    ],
+    featured: true,
+  },
   ...foundrySeries.sessions.map((session) => ({
     ...session,
     id: `foundry-${session.episode}`,

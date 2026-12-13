@@ -11,6 +11,14 @@ test('event cards show available photos with localized descriptions on all event
     const prefix = locale === 'en' ? '/' : '/es/';
     for (const path of ['', 'speaking/', 'events/']) {
       await page.goto(`${prefix}${path}`);
+      for (const id of ['prompteando-data-2026', 'netconf-lima-2026']) {
+        const card = page.locator(`[data-event-id="${id}"]`);
+        await expect(card).toBeVisible();
+        await expect(card.locator('.event-photos img')).toHaveCount(3);
+      }
+      await expect(
+        page.locator('[data-event-id="prompteando-data-2026"] [data-recording-link]'),
+      ).toHaveText(locale === 'en' ? 'Watch the full event' : 'Ver el evento completo');
       for (const event of picturedEvents) {
         const card = page.locator(`[data-event-id="${event.id}"]`);
         if (!(await card.count())) continue;
@@ -39,7 +47,7 @@ test('bilingual event filters compose, announce empty selections and preserve la
   await page.clock.install({ time: new Date('2026-12-13T12:55:00Z') });
   for (const prefix of ['/', '/es/']) {
     await page.goto(`${prefix}events/`);
-    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(34)');
+    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(36)');
     await expect(page.locator('[data-event-group="upcoming"] [data-event-count]')).toHaveText(
       '(1)',
     );
@@ -49,7 +57,7 @@ test('bilingual event filters compose, announce empty selections and preserve la
     await page.clock.fastForward(30_000);
     await expect(firstLink).toBeFocused();
     await page.locator('[data-event-view]').selectOption('past');
-    await expect(page.locator('[data-event-id]:visible')).toHaveCount(34);
+    await expect(page.locator('[data-event-id]:visible')).toHaveCount(36);
     await expect(page.locator('[data-event-id="standup-copilot-cli-sdk"]')).toBeVisible();
     await expect(
       page.locator('[data-event-id="foundry-03"] [data-recording-link]'),
@@ -62,8 +70,8 @@ test('bilingual event filters compose, announce empty selections and preserve la
     ).toHaveCount(0);
     await page.locator('select[data-event-year]').selectOption('2026');
     await page.locator('select[data-event-type]').selectOption('conference');
-    await expect(page.locator('[data-event-id]:visible')).toHaveCount(4);
-    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(4)');
+    await expect(page.locator('[data-event-id]:visible')).toHaveCount(5);
+    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(5)');
     await expect(page.locator('[data-event-id]:visible').first()).toHaveAttribute(
       'data-event-id',
       'frontier-tour-utrecht',
@@ -143,7 +151,7 @@ test('events remain readable without JavaScript and reflow at small and intermed
     await expect(staticPage.locator('[data-event-filters]')).toBeHidden();
     await expect(staticPage.locator('[data-event-id]:visible')).toHaveCount(events.length);
     await expect(staticPage.locator('[data-event-group="past"] [data-recording-link]')).toHaveCount(
-      18,
+      19,
     );
     await expect(
       staticPage.locator('[data-event-id="standup-copilot-cli-sdk"] time'),

@@ -4,6 +4,20 @@ This summary separates owner-supplied information from repository-backed project
 
 ## Facts used on the site
 
+### Prompteando Data and .NET Conf Lima, December 13, 2026
+
+Bruno supplied the organizers' post text and images for both appearances.
+[whatIDO_](https://whatido.tech/e/632786ba-c970-43a2-8cd4-c6dda816fbd5)
+lists Prompteando Data on December 2 and the talk _Menos ruido, más acción: tu
+camino hacia el desarrollo con IA_. The linked
+[YouTube video](https://www.youtube.com/watch?v=hGVMeu27JAA) is the recording
+of the full livestream, not a session-specific recording.
+
+The [community agenda and materials](https://github.com/MyBotsLatam/net-conf-2026-lima)
+confirm Bruno's opening keynote on .NET 11 at .NET Conf Lima on December 5.
+The images supplied for that event show the keynote and community at UPC San Miguel.
+The exact mode of Bruno's participation is not specified in the listing.
+
 ### Microsoft Frontier Tour, December 13, 2026
 
 - **Toronto:** [Microsoft confirms January 13, 2027 at Metro Toronto Convention Centre](https://www.linkedin.com/posts/microsoft_microsoft-frontier-tour-toronto-save-the-activity-7525997539427532800-bmsM).
