@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import hosting from '../../public/staticwebapp.config.json' with { type: 'json' };
+import { events } from '../../src/data/events';
 import feeds from '../../src/data/feeds/snapshot.json' with { type: 'json' };
 import packages from '../../src/data/nuget/snapshot.json' with { type: 'json' };
 import { curatedPackages, packageSources, packageUrl } from '../../src/data/packages';
+import { selectEvents } from '../../src/lib/events';
 import { selectFeedEntries } from '../../src/lib/feeds/select';
 import { validateSnapshot, type Snapshot } from '../../src/lib/feeds/model';
 
@@ -321,45 +323,13 @@ test('personal update is bilingual, uses the selected winter photo and preserves
       'https://aka.ms/genainet',
     ])
       await expect(page.locator(`.speaker-kit a[href="${href}"]`)).toHaveCount(1);
-    await expect(page.locator('#sessions .talk-entry')).toHaveCount(4);
-    await expect(page.locator('#sessions [data-upcoming-list] .event-card')).toHaveCount(5);
-    await expect(page.locator('#sessions')).toContainText('16:00–16:30 PST');
-    await expect(page.locator('#sessions')).toContainText('09:00–10:00 PST');
   }
 });
 
-test('upcoming event cards expire while the page stays open without hiding conference recordings', async ({
+test('home and speaking show upcoming appearances and the Utrecht highlight in both languages', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date('2026-12-03T16:59:59Z') });
-  await page.goto('/');
-  const foundry = page.locator('[data-upcoming-list] [data-event-id="foundry-04"]');
-  await expect(foundry.locator('[data-event-status]')).toHaveText('Upcoming');
-  await page.clock.fastForward(30_000);
-  await expect(foundry.locator('[data-event-status]')).toHaveText('Scheduled now');
-  await page.clock.setSystemTime(new Date('2026-12-03T18:00:00Z'));
-  await page.clock.fastForward(30_000);
-  await expect(foundry).toBeHidden();
-  await expect(page.locator('[data-upcoming-list] .event-card:visible')).toHaveCount(1);
-  const lastBot = page.locator('[data-upcoming-list] [data-event-id="new-year-new-bot-3"]');
-  await page.clock.setSystemTime(new Date('2026-12-08T18:00:00Z'));
-  await page.clock.fastForward(30_000);
-  await expect(lastBot.locator('[data-event-status]')).toHaveText('Scheduled now');
-  await page.clock.setSystemTime(new Date('2026-12-08T19:00:00Z'));
-  await page.clock.fastForward(30_000);
-  await expect(page.locator('[data-upcoming-list] .event-card:visible')).toHaveCount(0);
-  await expect(page.locator('[data-no-upcoming]')).toBeVisible();
-  await expect(page.locator('[data-stream-series="conference"] .talk-video-link a')).toHaveCount(4);
-  await expect(page.locator('.event-series-links a')).toHaveCount(2);
-  await page.goto('/es/speaking/');
-  await expect(page.locator('[data-upcoming-list] .event-card:visible')).toHaveCount(0);
-  await expect(page.locator('[data-no-upcoming]')).toContainText('No hay próximos eventos');
-});
-
-test('conference recordings and future stream cards link to verified schedules', async ({
-  page,
-}) => {
-  await page.clock.install({ time: new Date('2026-11-17T15:00:00Z') });
+  const upcoming = selectEvents(events, { view: 'upcoming' });
   for (const prefix of ['/', '/es/']) {
     for (const route of ['', 'speaking/']) {
       await page.goto(`${prefix}${route}`);
@@ -367,83 +337,27 @@ test('conference recordings and future stream cards link to verified schedules',
       await expect(streams.locator('h2')).toHaveText(
         prefix === '/' ? 'Events & appearances' : 'Eventos y participaciones',
       );
-      await expect(streams.locator('[data-upcoming-list] .event-card')).toHaveCount(5);
-      await expect(
-        streams.locator('[data-upcoming-list] .event-card[data-event-type="livestream"]'),
-      ).toHaveCount(4);
-      await expect(streams.locator('[data-upcoming-list] .event-card').first()).toHaveAttribute(
-        'data-event-id',
-        'new-year-new-bot-1',
+      await expect(streams.locator('[data-upcoming-list] .event-card:visible h4 a')).toHaveText(
+        upcoming.map((event) => event.title),
       );
       const sectionOrder = await streams
         .locator('.event-group')
         .evaluateAll((groups) => groups.map((group) => group.querySelector('h3')?.textContent));
       expect(sectionOrder).toEqual(
         prefix === '/'
-          ? ['Upcoming events', '.NET Conf recordings']
-          : ['Próximos eventos', 'Grabaciones de .NET Conf'],
+          ? ['Upcoming events', 'Past events']
+          : ['Próximos eventos', 'Eventos pasados'],
       );
       await expect(streams.locator(`a[href="${prefix}events/"]`)).toHaveCount(1);
-      const conference = streams.locator('[data-stream-series="conference"]');
-      await expect(conference.locator('.stream-summary')).toContainText(
-        prefix === '/' ? '30-minute .NET + Foundry' : '30 minutos .NET + Foundry',
+      const utrecht = streams.locator('[data-event-id="frontier-tour-utrecht"]');
+      await expect(utrecht).toBeVisible();
+      await expect(utrecht.locator('h4 a')).toHaveText(
+        'Optimize agents with Microsoft Foundry & GitHub Copilot',
       );
-      await expect(conference.locator('.talk-entry')).toHaveCount(4);
-      await expect(conference.locator('h4 a')).toHaveText([
-        'Small Models, Big .NET Energy',
-        '.NET + Foundry: Better Together',
-        'Beyond Localhost: .NET Agents in Foundry',
-        'Give Your .NET Agent a Face: Building an AI Desk Companion with M5Stack',
-      ]);
-      await expect(conference.locator('h4 a').nth(1)).toHaveAttribute(
-        'href',
-        'https://dotnet.microsoft.com/en-us/conf/2026/agenda/brk007',
+      await expect(utrecht.locator('time')).toHaveText(
+        prefix === '/' ? 'December 10, 2026' : '10 de diciembre de 2026',
       );
-      await expect(conference.locator('.talk-video-link a')).toHaveCount(4);
-      await expect(conference.locator('.talk-video-link a').first()).toHaveAttribute(
-        'href',
-        'https://youtu.be/ongDevKLRxM',
-      );
-      await expect(conference.locator('.talk-video-link a').nth(1)).toHaveAttribute(
-        'href',
-        'https://www.youtube.com/watch?v=o2RUf9npgns',
-      );
-      await expect(conference.locator('.talk-entry').nth(1).locator('time')).toHaveAttribute(
-        'datetime',
-        '2026-11-11T16:00:00-08:00',
-      );
-      await expect(conference.locator('.conference-actions a')).toHaveAttribute(
-        'href',
-        'https://www.dotnetconf.net/',
-      );
-      const foundry = streams.locator('[data-event-id="foundry-04"]');
-      await expect(foundry).toContainText(prefix === '/' ? 'biweekly' : 'cada dos semanas');
-      await expect(foundry.locator('time')).toHaveText(
-        prefix === '/' ? ['December 3, 2026'] : ['3 de diciembre de 2026'],
-      );
-      await expect(foundry.locator('h4 a')).toHaveAttribute(
-        'href',
-        'https://developer.microsoft.com/en-us/reactor/events/27634/',
-      );
-      await expect(
-        foundry.locator(
-          'a[href="https://elbruno.github.io/NETFoundry-BetterTogether/episodes/04-2026-12-03/"]',
-        ),
-      ).toHaveCount(1);
-      const bot = streams.locator('[data-event-id^="new-year-new-bot"]');
-      await expect(bot).toHaveCount(3);
-      await expect(bot.locator('time')).toHaveText(
-        prefix === '/'
-          ? ['November 24, 2026', 'December 1, 2026', 'December 8, 2026']
-          : ['24 de noviembre de 2026', '1 de diciembre de 2026', '8 de diciembre de 2026'],
-      );
-      for (let index = 0; index < 3; index++) {
-        await expect(bot.locator('h4 a').nth(index)).toHaveAttribute(
-          'href',
-          `https://aka.ms/newyearnewbot/${index + 1}`,
-        );
-        await expect(bot.locator('.talk-date').nth(index)).toContainText('10:00–11:00 PST');
-      }
+      await expect(streams.locator('a[href*="/conf/2026/agenda/"]')).toHaveCount(0);
       await expect(streams.locator('.event-series-links')).toContainText('Microsoft Reactor');
       await expect(streams.locator('.event-series-links a')).toHaveCount(2);
       expect(

@@ -1,5 +1,5 @@
 ---
-import { conference, talks, foundrySeries, botSeries, talkDate, talkTime } from '../data/talks';
+import { foundrySeries, botSeries } from '../data/talks';
 import { events } from '../data/events';
 import { selectEvents } from '../lib/events';
 import EventCard from './EventCard.astro';
@@ -7,11 +7,16 @@ import Icon from './Icon.astro';
 import { route, t, type Locale } from '../i18n';
 interface Props {
   locale: Locale;
-  compact?: boolean;
 }
-const { locale, compact = false } = Astro.props;
+const { locale } = Astro.props;
 const text = t(locale);
-const upcoming = selectEvents(events, { view: 'upcoming' });
+const now = Date.now();
+const upcoming = selectEvents(events, { view: 'upcoming' }, now);
+const pastHighlights = selectEvents(
+  events.filter((event) => event.featured),
+  { view: 'past' },
+  now,
+);
 ---
 
 <section
@@ -49,45 +54,18 @@ const upcoming = selectEvents(events, { view: 'upcoming' });
       <a href={botSeries.url}>{botSeries.title}</a> · {botSeries.summary[locale]}
     </p>
   </div>
-  <section class="event-group" aria-labelledby="past-highlights-heading">
-    <h3 id="past-highlights-heading">{text.pastHighlights}</h3>
-    <article class="card stream-card" data-stream-series="conference">
-      <div class="stream-card-heading">
-        <span class="mini-icon">
-          <Icon name="mic" size={24} />
-        </span>
-        <p class="eyebrow">
-          {text.onlineConference} · {conference.name}
-        </p>
-      </div>
-      <p class="stream-summary">{text.conferenceDescription}</p>
-      <ul class="stream-sessions conference-highlights">
-        {talks.map((talk) => (
-          <li class="talk-entry">
-            <h4 lang="en">
-              <a href={talk.url}>{talk.title}</a>
-            </h4>
-            <p class="talk-date">
-              <time datetime={talk.start}>{talkDate(talk.start, locale)}</time>
-              {' · '}
-              {talkTime(talk.start)}–{talkTime(talk.end)} PST
-            </p>
-            <p class="talk-video-link">
-              <a class="small-link" href={talk.videoUrl}>
-                {text.watchSession}
-              </a>
-            </p>
-            {!compact && <p>{talk.summary[locale]}</p>}
-          </li>
-        ))}
-      </ul>
-      <div class="actions conference-actions">
-        <a class="button secondary" href={conference.url}>
-          {text.exploreConference}
-        </a>
-      </div>
-    </article>
-  </section>
+  {
+    pastHighlights.length > 0 && (
+      <section class="event-group" aria-labelledby="past-highlights-heading">
+        <h3 id="past-highlights-heading">{text.pastEvents}</h3>
+        <div class="events-grid">
+          {pastHighlights.map((event) => (
+            <EventCard event={event} locale={locale} heading="h4" />
+          ))}
+        </div>
+      </section>
+    )
+  }
   <p class="stream-timezone">{text.streamsTimezone}</p>
 </section>
 
@@ -102,7 +80,7 @@ const upcoming = selectEvents(events, { view: 'upcoming' });
         string
       >;
       const now = Date.now();
-      const cards = section.querySelectorAll<HTMLElement>('[data-event-id]');
+      const cards = section.querySelectorAll<HTMLElement>('[data-upcoming-list] [data-event-id]');
       for (const card of cards) {
         const event = events.find((event) => event.id === card.dataset.eventId)!;
         const status = eventStatus(event, now);

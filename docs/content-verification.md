@@ -4,6 +4,18 @@ This summary separates owner-supplied information from repository-backed project
 
 ## Facts used on the site
 
+### Microsoft Frontier Tour, December 13, 2026
+
+- **Toronto:** [Microsoft confirms January 13, 2027 at Metro Toronto Convention Centre](https://www.linkedin.com/posts/microsoft_microsoft-frontier-tour-toronto-save-the-activity-7525997539427532800-bmsM).
+  Bruno confirmed he is speaking and supplied the [session link](https://frontiertour.microsoft.com/flow/microsoft/toronto27/sessioncatalog/page/sessioncatalog/session/1791313774299001nqyT).
+  The listing uses the event name and date because the session title and time could not be verified.
+- **Utrecht:** The [conference listing](https://data-conference-database.com/editions/microsoft-ai-tour-2026-utrecht-dec)
+  lists Bruno's December 10, 2026 talk, *Optimize agents with Microsoft Foundry & GitHub Copilot*,
+  at Jaarbeurs. The card links to the [Microsoft session catalog](https://frontiertour.microsoft.com/flow/microsoft/utrecht27/sessioncatalog/page/sessioncatalog).
+
+Utrecht replaces the four .NET Conf sessions in the public listings. The separate
+.NET + Foundry livestream series and the Mississauga .NET User Group meetup remain.
+
 ### .NET Conf recordings and upcoming streams, verified November 16, 2026
 
 The [official .NET Conf speaker profile](https://dotnet.microsoft.com/en-us/conf/2026/speakers/bruno-capuano)

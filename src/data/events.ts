@@ -1,4 +1,4 @@
-import { botSeries, conference, foundrySeries, talks } from './talks';
+import { botSeries, foundrySeries } from './talks';
 import { validateEvents, type Appearance } from '../lib/events';
 
 const communityStandups = [
@@ -154,15 +154,35 @@ const reactorBroadcasts = [
 ] as const;
 
 export const events: Appearance[] = [
-  ...talks.map((talk) => ({
-    ...talk,
-    id: `dotnetconf-${new URL(talk.url).pathname.split('/').pop()}`,
-    precision: 'time' as const,
-    type: 'conference' as const,
-    language: 'en' as const,
-    series: conference.name,
+  {
+    id: 'frontier-tour-toronto',
+    title: 'Microsoft Frontier Tour Toronto',
+    start: '2027-01-13',
+    precision: 'date',
+    type: 'conference',
+    language: 'en',
+    series: 'Microsoft Frontier Tour',
+    url: 'https://frontiertour.microsoft.com/flow/microsoft/toronto27/sessioncatalog/page/sessioncatalog/session/1791313774299001nqyT',
+    summary: {
+      en: 'An in-person speaking session with Bruno Capuano at the Metro Toronto Convention Centre.',
+      es: 'Una charla presencial de Bruno Capuano en el Metro Toronto Convention Centre.',
+    },
+  },
+  {
+    id: 'frontier-tour-utrecht',
+    title: 'Optimize agents with Microsoft Foundry & GitHub Copilot',
+    start: '2026-12-10',
+    precision: 'date',
+    type: 'conference',
+    language: 'en',
+    series: 'Microsoft Frontier Tour Utrecht',
+    url: 'https://frontiertour.microsoft.com/flow/microsoft/utrecht27/sessioncatalog/page/sessioncatalog',
+    summary: {
+      en: 'Bruno Capuano spoke about improving agent quality and reducing costs with Microsoft Foundry and GitHub Copilot at Jaarbeurs in Utrecht, Netherlands.',
+      es: 'Bruno Capuano habló sobre cómo mejorar la calidad y reducir el costo de los agentes con Microsoft Foundry y GitHub Copilot en Jaarbeurs, Utrecht, Países Bajos.',
+    },
     featured: true,
-  })),
+  },
   ...foundrySeries.sessions.map((session) => ({
     ...session,
     id: `foundry-${session.episode}`,

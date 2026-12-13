@@ -5,12 +5,12 @@ import { events } from '../../src/data/events';
 test('bilingual event filters compose, announce empty selections and preserve language navigation', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date('2026-11-17T15:00:00Z') });
+  await page.clock.install({ time: new Date('2026-12-13T12:55:00Z') });
   for (const prefix of ['/', '/es/']) {
     await page.goto(`${prefix}events/`);
-    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(32)');
+    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(34)');
     await expect(page.locator('[data-event-group="upcoming"] [data-event-count]')).toHaveText(
-      '(5)',
+      '(1)',
     );
     await expect(page.locator('[data-event-id]:visible')).toHaveCount(events.length);
     const firstLink = page.locator('[data-event-id]:visible a').first();
@@ -18,7 +18,7 @@ test('bilingual event filters compose, announce empty selections and preserve la
     await page.clock.fastForward(30_000);
     await expect(firstLink).toBeFocused();
     await page.locator('[data-event-view]').selectOption('past');
-    await expect(page.locator('[data-event-id]:visible')).toHaveCount(32);
+    await expect(page.locator('[data-event-id]:visible')).toHaveCount(34);
     await expect(page.locator('[data-event-id="standup-copilot-cli-sdk"]')).toBeVisible();
     await expect(
       page.locator('[data-event-id="foundry-03"] [data-recording-link]'),
@@ -31,22 +31,34 @@ test('bilingual event filters compose, announce empty selections and preserve la
     ).toHaveCount(0);
     await page.locator('select[data-event-year]').selectOption('2026');
     await page.locator('select[data-event-type]').selectOption('conference');
-    await expect(page.locator('[data-event-id]:visible')).toHaveCount(6);
-    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(6)');
-    await expect(page.locator('[data-event-id]:visible').first()).toHaveAttribute(
-      'data-event-id',
-      'global-ai-sarasota-keynote',
-    );
-    await page.locator('[data-event-view]').selectOption('upcoming');
-    await expect(page.locator('[data-event-id]:visible')).toHaveCount(1);
-    await expect(page.locator('[data-event-id="dotnetconf-mississauga"]')).toBeVisible();
-    await page.locator('select[data-event-type]').selectOption('livestream');
     await expect(page.locator('[data-event-id]:visible')).toHaveCount(4);
+    await expect(page.locator('[data-event-group="past"] [data-event-count]')).toHaveText('(4)');
     await expect(page.locator('[data-event-id]:visible').first()).toHaveAttribute(
       'data-event-id',
-      'new-year-new-bot-1',
+      'frontier-tour-utrecht',
     );
-    await expect(page.locator('[data-event-group="upcoming"] a[href*="youtu"]')).toHaveCount(0);
+    const utrecht = page.locator('[data-event-id="frontier-tour-utrecht"]');
+    await expect(utrecht.locator('h3 a')).toHaveAttribute(
+      'href',
+      'https://frontiertour.microsoft.com/flow/microsoft/utrecht27/sessioncatalog/page/sessioncatalog',
+    );
+    await expect(page.locator('[data-event-id^="dotnetconf-brk"]')).toHaveCount(0);
+    await page.locator('[data-event-view]').selectOption('upcoming');
+    await expect(page.locator('[data-event-id]:visible')).toHaveCount(0);
+    await page.locator('select[data-event-year]').selectOption('2027');
+    await expect(page.locator('[data-event-id]:visible')).toHaveCount(1);
+    const toronto = page.locator(
+      '[data-event-group="upcoming"] [data-event-id="frontier-tour-toronto"]',
+    );
+    await expect(toronto).toBeVisible();
+    await expect(toronto.locator('h3 a')).toHaveAttribute(
+      'href',
+      'https://frontiertour.microsoft.com/flow/microsoft/toronto27/sessioncatalog/page/sessioncatalog/session/1791313774299001nqyT',
+    );
+    await expect(toronto.locator('.talk-date')).toHaveText(
+      prefix === '/' ? 'January 13, 2027' : '13 de enero de 2027',
+    );
+    await expect(toronto.locator('[data-recording-link]')).toHaveCount(0);
     await page.locator('select[data-event-type]').selectOption('collaboration');
     await expect(page.locator('[data-event-id]:visible')).toHaveCount(0);
     await expect(page.locator('[data-event-group="upcoming"] [data-event-empty]')).toBeVisible();
@@ -100,7 +112,7 @@ test('events remain readable without JavaScript and reflow at small and intermed
     await expect(staticPage.locator('[data-event-filters]')).toBeHidden();
     await expect(staticPage.locator('[data-event-id]:visible')).toHaveCount(events.length);
     await expect(staticPage.locator('[data-event-group="past"] [data-recording-link]')).toHaveCount(
-      22,
+      18,
     );
     await expect(
       staticPage.locator('[data-event-id="standup-copilot-cli-sdk"] time'),

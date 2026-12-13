@@ -114,7 +114,7 @@ English routes are `/`, `/about/`, `/projects/`, `/speaking/`, `/events/`; Spani
 Events separates upcoming appearances from a reverse-chronological archive, with
 year/type filters and a usable no-JavaScript list. Only independently verified
 public facts belong in `src/data/events.ts` or its existing `src/data/talks.ts` source.
-Home keeps upcoming events and the four .NET Conf recording highlights, plus a
+Home and Speaking show upcoming events and selected past appearances, plus a
 link to the complete curated directory. New historical candidates are reviewed
 locally before any publication. The owner approved the expanded catalogue and
 reviewed changes for GitHub and the existing Azure site on November 17, 2026.

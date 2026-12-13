@@ -26,7 +26,6 @@ const en = {
     'A growing, curated archive of publicly verified appearances. More events are added after review.',
   upcomingEvents: 'Upcoming events',
   pastEvents: 'Past events',
-  pastHighlights: '.NET Conf recordings',
   allEventsLink: 'Explore all events & appearances',
   allEvents: 'All events',
   allYears: 'All years',
@@ -179,7 +178,6 @@ const en = {
   streamsEyebrow: 'Learn live. Build together.',
   streamsDescription: 'Join me online for .NET, AI and a tiny robot with big plans.',
   streamsTimezone: 'All scheduled times are Pacific Time.',
-  onlineConference: 'Online conference',
   livestreamSeries: 'Livestream series',
   exploreSeries: 'Explore the series',
   episode: 'Episode',
@@ -189,19 +187,14 @@ const en = {
   topicsPending: 'Topics and demos will be shared when confirmed.',
   botStreamingDetails: 'Live on Microsoft Reactor, in English.',
   proposedEpisodes: 'Explore proposed sessions',
-  conferenceHeading: 'Speaking at .NET Conf 2026',
-  conferenceHighlight: '.NET Conf 2026 speaking highlight',
-  conferenceDescription:
-    'Four sessions from .NET Conf 2026, including the 30-minute .NET + Foundry: Better Together talk, with video and session-detail links.',
-  exploreConference: 'Explore .NET Conf 2026',
   viewSessions: 'View sessions',
   speakingHighlight: 'Speaking highlight',
   sessionDetails: 'Session details',
   officialSession: 'View on the official agenda',
   agendaSource: 'Schedule: official agenda',
   talkStatus: { upcoming: 'Upcoming', live: 'Scheduled now', past: 'Past session' },
-  confHighlight:
-    'My speaking highlights include .NET + Foundry: Better Together at .NET Conf 2026, plus online series exploring AI, .NET and a tiny desk robot.',
+  speakingSummary:
+    'I speak at events like the Microsoft Frontier Tour and share online series about AI, .NET and a tiny desk robot.',
   aboutTitle: 'Developer by trade. Curious by default.',
   aboutDescription:
     'Bruno Capuano is a Cloud Advocate at GitHub / Microsoft focused on AI Agents, AI and .NET, sharing practical work with developer communities.',
@@ -315,7 +308,6 @@ const es: typeof en = {
     'Un archivo en crecimiento de participaciones verificadas públicamente. Agregamos más eventos después de revisarlos.',
   upcomingEvents: 'Próximos eventos',
   pastEvents: 'Eventos pasados',
-  pastHighlights: 'Grabaciones de .NET Conf',
   allEventsLink: 'Ver todos los eventos y participaciones',
   allEvents: 'Todos los eventos',
   allYears: 'Todos los años',
@@ -473,7 +465,6 @@ const es: typeof en = {
   streamsDescription:
     'Acompáñame online para explorar .NET, IA y un pequeño robot con grandes planes.',
   streamsTimezone: 'Todos los horarios confirmados usan la hora del Pacífico.',
-  onlineConference: 'Conferencia online',
   livestreamSeries: 'Serie en vivo',
   exploreSeries: 'Explora la serie',
   episode: 'Episodio',
@@ -483,19 +474,14 @@ const es: typeof en = {
   topicsPending: 'Los temas y las demos se compartirán cuando estén confirmados.',
   botStreamingDetails: 'En vivo por Microsoft Reactor, en inglés.',
   proposedEpisodes: 'Explora las sesiones propuestas',
-  conferenceHeading: 'Charlas en .NET Conf 2026',
-  conferenceHighlight: 'Charlas destacadas en .NET Conf 2026',
-  conferenceDescription:
-    'Cuatro sesiones de .NET Conf 2026, incluida la charla de 30 minutos .NET + Foundry: Better Together, con enlaces a videos y detalles.',
-  exploreConference: 'Explora .NET Conf 2026',
   viewSessions: 'Ver sesiones',
   speakingHighlight: 'Charlas destacadas',
   sessionDetails: 'Detalles de las sesiones',
   officialSession: 'Ver en la agenda oficial',
   agendaSource: 'Horario: agenda oficial',
   talkStatus: { upcoming: 'Próximamente', live: 'En el horario previsto', past: 'Sesión pasada' },
-  confHighlight:
-    'Entre mis charlas destacadas está .NET + Foundry: Better Together en .NET Conf 2026, además de series online sobre IA, .NET y un pequeño robot de escritorio.',
+  speakingSummary:
+    'He dado charlas en Microsoft Frontier Tour y comparto series online sobre IA, .NET y un pequeño robot de escritorio.',
   aboutTitle: 'Desarrollador. Curioso por naturaleza.',
   aboutDescription:
     'Bruno Capuano es Cloud Advocate en GitHub / Microsoft, enfocado en agentes de IA, IA y .NET, y comparte trabajo práctico con comunidades de desarrollo.',

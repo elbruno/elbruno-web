@@ -80,19 +80,6 @@ test('curated portfolio and API repository cards retain distinct stable orders a
     const first = (await cards[0].boundingBox())!;
     const second = (await cards[1].boundingBox())!;
     expect(isMobile ? second.y > first.y : Math.abs(second.y - first.y) < 1).toBe(true);
-    const conference = page.locator('[data-stream-series="conference"]');
-    await expect(conference.locator('.eyebrow')).toContainText('.NET Conf 2026');
-    await expect(conference.locator('h4')).toHaveText([
-      'Small Models, Big .NET Energy',
-      '.NET + Foundry: Better Together',
-      'Beyond Localhost: .NET Agents in Foundry',
-      'Give Your .NET Agent a Face: Building an AI Desk Companion with M5Stack',
-    ]);
-    await expect(conference.locator('.conference-actions .button')).toHaveAttribute(
-      'href',
-      'https://www.dotnetconf.net/',
-    );
-    await expect(conference.locator('.conference-actions a')).toHaveCount(1);
   }
 });
 
