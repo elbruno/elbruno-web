@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/185419788",
+      "title": "NTN 611 - IA 2027: las 10 predicciones, parte 2",
+      "url": "https://www.ivoox.com/ntn-611-ia-2027-10-audios-mp3_rf_185419788_1.html",
+      "publishedAt": "2026-12-15T21:44:14.000Z",
+      "summary": "Parte 2 de las predicciones de IA para 2027: ¡las consecuencias! ¿Pincha la burbuja? ⚡ Sin luz ni memoria para tanta IA China y los modelos abiertos El día que un agente la mand...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/185289128",
       "title": "NTN 610 - IA 2027: las 10 predicciones, parte 1",
       "url": "https://www.ivoox.com/ntn-610-ia-2027-10-audios-mp3_rf_185289128_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-609-no-cambies-solo-el-audios-mp3_rf_185230454_1.html",
       "publishedAt": "2026-12-11T22:12:34.000Z",
       "summary": "Tu empresa ahorró 1.000 horas por mes con agentes de IA ¿Y qué hicieron con esas horas? Si la respuesta es \"nada\", felicitaciones: cambiaste el motor y dejaste la fábrica igual...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185104614",
-      "title": "NTN 608 - Agent Swarms: Más Agentes o Más Tokens?",
-      "url": "https://www.ivoox.com/ntn-608-agent-swarms-mas-agentes-audios-mp3_rf_185104614_1.html",
-      "publishedAt": "2026-12-09T10:39:17.000Z",
-      "summary": "¡Episodio express sobre agent swarms! • Las 4 piezas: coordinador, workers aislados, pizarra compartida y verificador • Hearsay-II (1976): la pizarra original • ¿El doble de ráp...",
       "source": "podcast"
     },
     {
@@ -122,7 +122,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-13T21:26:39.679Z",
-    "podcast": "2026-12-13T21:26:40.088Z",
+    "podcast": "2026-12-16T02:16:30.531Z",
     "repositories": "2026-12-08T18:14:22.826Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
