@@ -108,8 +108,8 @@
       "url": "https://github.com/elbruno/new-year-new-bot",
       "description": "A coming-soon project exploring an AI desk companion with M5Stack StackChan and .NET.",
       "language": "C++",
-      "stars": 9,
-      "updatedAt": "2026-12-01T13:00:26Z"
+      "stars": 10,
+      "updatedAt": "2026-12-16T12:02:56Z"
     },
     {
       "name": "PromptDot",
@@ -123,7 +123,7 @@
   "fetchedAt": {
     "blog": "2026-12-13T21:26:39.679Z",
     "podcast": "2026-12-16T02:16:30.531Z",
-    "repositories": "2026-12-08T18:14:22.826Z",
+    "repositories": "2026-12-17T12:56:35.353Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
 }
