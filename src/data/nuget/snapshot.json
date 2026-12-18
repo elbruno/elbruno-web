@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-17T12:56:35.360Z",
-  "sourceUpdatedAt": "2026-12-16T19:28:02.905Z",
-  "repositorySourceUpdatedAt": "2026-12-16T19:28:02.905Z",
+  "fetchedAt": "2026-12-18T12:37:26.438Z",
+  "sourceUpdatedAt": "2026-12-17T15:49:05.603Z",
+  "repositorySourceUpdatedAt": "2026-12-17T15:49:05.603Z",
   "packages": [
     {
       "packageId": "ElBruno.LocalEmbeddings",
       "version": "1.6.9",
-      "totalDownloads": 30441,
+      "totalDownloads": 30580,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/elbruno.localembeddings",
@@ -15,7 +15,7 @@
     {
       "packageId": "ElBruno.LocalLLMs",
       "version": "0.24.3",
-      "totalDownloads": 7763,
+      "totalDownloads": 7780,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.LocalLLMs",
@@ -24,7 +24,7 @@
     {
       "packageId": "ElBruno.Text2Image",
       "version": "1.7.3",
-      "totalDownloads": 8573,
+      "totalDownloads": 8583,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.Text2Image",
@@ -33,7 +33,7 @@
     {
       "packageId": "ElBruno.MarkItDotNet",
       "version": "0.9.5",
-      "totalDownloads": 70462,
+      "totalDownloads": 70869,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.MarkItDotNet",
@@ -42,7 +42,7 @@
     {
       "packageId": "ElBruno.HuggingFace.Downloader",
       "version": "1.6.3",
-      "totalDownloads": 39924,
+      "totalDownloads": 40083,
       "lifecycle": "active",
       "listed": true,
       "repositoryUrl": "https://github.com/elbruno/ElBruno.HuggingFace.Downloader",
