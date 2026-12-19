@@ -84,8 +84,8 @@
       "url": "https://github.com/elbruno/ElBruno.MarkItDotNet",
       "description": ".NET library that converts file formats to Markdown for AI pipelines",
       "language": "C#",
-      "stars": 62,
-      "updatedAt": "2026-11-20T07:30:06Z"
+      "stars": 64,
+      "updatedAt": "2026-12-19T11:57:32Z"
     },
     {
       "name": "elbruno.localembeddings",
@@ -123,7 +123,7 @@
   "fetchedAt": {
     "blog": "2026-12-13T21:26:39.679Z",
     "podcast": "2026-12-16T02:16:30.531Z",
-    "repositories": "2026-12-17T12:56:35.353Z",
+    "repositories": "2026-12-19T11:57:42.798Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
 }
