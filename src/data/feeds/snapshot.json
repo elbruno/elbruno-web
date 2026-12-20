@@ -6,6 +6,14 @@
   },
   "entries": [
     {
+      "id": "http://brunocapuano.wordpress.com/?p=43822",
+      "title": "#DotNet – Fixing “Missing required parameter: model” with Microsoft Foundry and Microsoft.Extensions.AI",
+      "url": "https://brunocapuano.wordpress.com/2026/12/19/dotnet-fixing-missing-required-parameter-model-with-microsoft-foundry-and-microsoft-extensions-ai/",
+      "publishedAt": "2026-12-20T01:33:57.000Z",
+      "summary": "I’m working on a new open-source project to orchestrate AI Agent Swarms using Microsoft Agent Framework, Microsoft Foundry and .NET 11. Everything was working great with my simu...",
+      "source": "blog"
+    },
+    {
       "id": "http://brunocapuano.wordpress.com/?p=43817",
       "title": "Typed AI decisions in .NET with Microsoft.Extensions.AI",
       "url": "https://brunocapuano.wordpress.com/2026/12/13/typed-ai-decisions-in-net-with-microsoft-extensions-ai/",
@@ -19,14 +27,6 @@
       "url": "https://brunocapuano.wordpress.com/2026/11/29/%f0%9f%93%b7-two-cameras-one-window-webcam-viewer-0-5-for-new-year-new-bot/",
       "publishedAt": "2026-11-29T20:11:37.000Z",
       "summary": "Sometimes, the missing piece in a robot demo is not another AI model. It is a simple way to show what is happening on the desk. 🤖 While working on New Year, New Bot, I wanted t...",
-      "source": "blog"
-    },
-    {
-      "id": "http://brunocapuano.wordpress.com/?p=43799",
-      "title": "Foundry Local 0.5.0: native sessions behind your .NET agent",
-      "url": "https://brunocapuano.wordpress.com/2026/11/19/foundry-local-0-5-0-native-sessions-behind-your-net-agent/",
-      "publishedAt": "2026-11-19T22:09:57.000Z",
-      "summary": "ElBruno.MAF.FoundryLocal.Adapter 0.5.0 moves local chat, streaming, and embeddings to native Foundry Local SDK sessions. If your app already uses IChatClient, keep your agent co...",
       "source": "blog"
     },
     {
@@ -121,7 +121,7 @@
     }
   ],
   "fetchedAt": {
-    "blog": "2026-12-13T21:26:39.679Z",
+    "blog": "2026-12-20T12:05:32.891Z",
     "podcast": "2026-12-16T02:16:30.531Z",
     "repositories": "2026-12-19T11:57:42.798Z",
     "youtube": "2026-11-27T16:36:10.346Z"
