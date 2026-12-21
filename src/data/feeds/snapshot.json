@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/185654239",
+      "title": "NTN 612 - ️ La IA empezó etiquetando perros",
+      "url": "https://www.ivoox.com/ntn-612-la-ia-empezo-etiquetando-audios-mp3_rf_185654239_1.html",
+      "publishedAt": "2026-12-20T19:54:13.000Z",
+      "summary": "La revolución de la IA no empezó con un algoritmo genial: empezó etiquetando fotos. • Fei-Fei Li e ImageNet: sin subsidios y relegado a un póster • 49.000 personas de 167 países...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/185419788",
       "title": "NTN 611 - IA 2027: las 10 predicciones, parte 2",
       "url": "https://www.ivoox.com/ntn-611-ia-2027-10-audios-mp3_rf_185419788_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-610-ia-2027-10-audios-mp3_rf_185289128_1.html",
       "publishedAt": "2026-12-13T19:55:32.000Z",
       "summary": "¡Arrancan las predicciones de IA para 2027! Parte 1 de 2: Agentes que abren la mitad de los PRs Apps descartables vs. SaaS El modelo importa menos que el harness Humanoides busc...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185230454",
-      "title": "NTN 609 - ⚡ No cambies solo el motor",
-      "url": "https://www.ivoox.com/ntn-609-no-cambies-solo-el-audios-mp3_rf_185230454_1.html",
-      "publishedAt": "2026-12-11T22:12:34.000Z",
-      "summary": "Tu empresa ahorró 1.000 horas por mes con agentes de IA ¿Y qué hicieron con esas horas? Si la respuesta es \"nada\", felicitaciones: cambiaste el motor y dejaste la fábrica igual...",
       "source": "podcast"
     },
     {
@@ -122,7 +122,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-20T12:05:32.891Z",
-    "podcast": "2026-12-16T02:16:30.531Z",
+    "podcast": "2026-12-21T15:02:51.977Z",
     "repositories": "2026-12-19T11:57:42.798Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
