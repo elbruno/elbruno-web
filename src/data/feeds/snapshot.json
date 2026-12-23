@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/185750952",
+      "title": "NTN 613 - Los agentes se nos casaron y MIT para todos, menos Claude",
+      "url": "https://www.ivoox.com/ntn-613-los-agentes-se-nos-audios-mp3_rf_185750952_1.html",
+      "publishedAt": "2026-12-22T15:09:04.000Z",
+      "summary": "️ ¡Episodio cortito, con boda incluida! GPT-6.3 Astra y Opus 5.6 Agentes de OpenAI que dejan un chip para casarse Los candados de Anthropic MITNC, la licencia anti-Claude Fuente...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/185654239",
       "title": "NTN 612 - ️ La IA empezó etiquetando perros",
       "url": "https://www.ivoox.com/ntn-612-la-ia-empezo-etiquetando-audios-mp3_rf_185654239_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-611-ia-2027-10-audios-mp3_rf_185419788_1.html",
       "publishedAt": "2026-12-15T21:44:14.000Z",
       "summary": "Parte 2 de las predicciones de IA para 2027: ¡las consecuencias! ¿Pincha la burbuja? ⚡ Sin luz ni memoria para tanta IA China y los modelos abiertos El día que un agente la mand...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185289128",
-      "title": "NTN 610 - IA 2027: las 10 predicciones, parte 1",
-      "url": "https://www.ivoox.com/ntn-610-ia-2027-10-audios-mp3_rf_185289128_1.html",
-      "publishedAt": "2026-12-13T19:55:32.000Z",
-      "summary": "¡Arrancan las predicciones de IA para 2027! Parte 1 de 2: Agentes que abren la mitad de los PRs Apps descartables vs. SaaS El modelo importa menos que el harness Humanoides busc...",
       "source": "podcast"
     },
     {
@@ -122,7 +122,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-22T13:55:29.648Z",
-    "podcast": "2026-12-21T15:02:51.977Z",
+    "podcast": "2026-12-23T13:40:22.401Z",
     "repositories": "2026-12-19T11:57:42.798Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
