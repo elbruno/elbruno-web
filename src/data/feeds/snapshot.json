@@ -6,6 +6,14 @@
   },
   "entries": [
     {
+      "id": "http://brunocapuano.wordpress.com/?p=43862",
+      "title": "🐝 4 AI Agents, 21 Model Calls and 44,995 Tokens. Let’s Open Aspire!",
+      "url": "https://brunocapuano.wordpress.com/2026/12/23/ai-agent-swarm-aspire-genai-traces-dotnet/",
+      "publishedAt": "2026-12-23T21:29:30.000Z",
+      "summary": "Four agents, 21 model calls and 44,995 tokens: a practical look at tracing a real AI Swarm with Aspire and OpenTelemetry.",
+      "source": "blog"
+    },
+    {
       "id": "http://brunocapuano.wordpress.com/?p=43836",
       "title": "🐝 What Happens When AI Agents Start Talking to Each Other?",
       "url": "https://brunocapuano.wordpress.com/2026/12/21/ai-agent-swarm-dotnet-microsoft-agent-framework/",
@@ -19,14 +27,6 @@
       "url": "https://brunocapuano.wordpress.com/2026/12/19/dotnet-fixing-missing-required-parameter-model-with-microsoft-foundry-and-microsoft-extensions-ai/",
       "publishedAt": "2026-12-20T01:33:57.000Z",
       "summary": "I’m working on a new open-source project to orchestrate AI Agent Swarms using Microsoft Agent Framework, Microsoft Foundry and .NET 11. Everything was working great with my simu...",
-      "source": "blog"
-    },
-    {
-      "id": "http://brunocapuano.wordpress.com/?p=43817",
-      "title": "Typed AI decisions in .NET with Microsoft.Extensions.AI",
-      "url": "https://brunocapuano.wordpress.com/2026/12/13/typed-ai-decisions-in-net-with-microsoft-extensions-ai/",
-      "publishedAt": "2026-12-13T14:04:54.000Z",
-      "summary": "Turn a support ticket into a C# enum, a probability, and a rubric score with AsIDecisionClient(). Try the complete example with Ollama or offline.",
       "source": "blog"
     },
     {
@@ -121,7 +121,7 @@
     }
   ],
   "fetchedAt": {
-    "blog": "2026-12-22T13:55:29.648Z",
+    "blog": "2026-12-24T13:45:43.226Z",
     "podcast": "2026-12-23T13:40:22.401Z",
     "repositories": "2026-12-19T11:57:42.798Z",
     "youtube": "2026-11-27T16:36:10.346Z"
