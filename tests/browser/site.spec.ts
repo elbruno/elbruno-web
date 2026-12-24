@@ -208,7 +208,7 @@ test('homepage shows two blog posts, two podcast episodes and the latest strip; 
         .locator('xpath=ancestor::section[1]');
       await expect(section.locator('.feed-card')).toHaveCount(
         heading === 'From GitHub' || heading === 'Desde GitHub'
-          ? 4
+          ? 5
           : heading === 'Watch' || heading === 'Ver'
             ? 3
             : 2,
