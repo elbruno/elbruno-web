@@ -7,11 +7,20 @@ interface Props {
   locale: Locale;
 }
 const { project, locale } = Astro.props;
+const projectLink = 'website' in project ? project.website : project.url;
 ---
 
 <article class="card project-card">
-  <a href={project.url} tabindex="-1" aria-hidden="true" class="project-art">
-    {project.art === 'bot' || project.art === 'prompt' ? (
+  <a href={projectLink} tabindex="-1" aria-hidden="true" class="project-art">
+    {project.art === 'swarm' ? (
+      <img
+        src="/assets/illustration/project-swarm.jpg"
+        alt=""
+        width="1200"
+        height="630"
+        loading="lazy"
+      />
+    ) : project.art === 'bot' || project.art === 'prompt' ? (
       <img
         src={`/assets/illustration/project-${project.art}.svg`}
         alt=""
@@ -34,7 +43,7 @@ const { project, locale } = Astro.props;
   <div class="project-body">
     <p class="eyebrow">{project.status[locale]}</p>
     <h3>
-      <a href={project.url}>
+      <a href={projectLink}>
         {project.name}
         <Icon name="arrow" size={19} />
       </a>

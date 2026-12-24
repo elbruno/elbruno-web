@@ -18,6 +18,8 @@ The `t2i` image-editing workflow was tested on a separate copy of the official h
 
 The original hand-authored SVG artwork remains in place for the desk robot, project cards, game sprites and older social card. These illustrations are not portraits. The homepage now leads with an authentic StackChan photograph instead of enlarging the desk illustration; the robot remains a small playful detail.
 
+The Swarm project card uses `public/assets/illustration/project-swarm.jpg`, copied from the [ElBruno.MAF.Swarm social preview](https://github.com/elbruno/ElBruno.MAF.Swarm/blob/main/website/assets/social-preview.jpg).
+
 ## Processing and validation
 
 Real photographs were processed with Sharp for deterministic resizing, cropping and WebP/JPEG encoding only. Outputs do not retain EXIF metadata. The official download copies retain their source dimensions and have no EXIF block; the originals in `tmp/photos/` remain unchanged. `docs/photo-asset-manifest.md` records source paths, derivatives, bilingual descriptions, placements and rights status.

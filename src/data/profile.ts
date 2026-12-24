@@ -70,6 +70,17 @@ export const projects = [
     es: 'Un pequeño teleprompter ajustable que vive debajo de tu cámara. Multiplataforma, local y sin conexión.',
     status: { en: 'Open source', es: 'Código abierto' },
   },
+  {
+    name: 'ElBruno.MAF.Swarm',
+    slug: 'ElBruno.MAF.Swarm',
+    url: 'https://github.com/elbruno/ElBruno.MAF.Swarm',
+    website: 'https://elbruno.github.io/ElBruno.MAF.Swarm/',
+    art: 'swarm',
+    tags: ['.NET', 'AI Agents', 'Microsoft Agent Framework'],
+    en: 'Build teams of AI agents that collaborate through a shared Blackboard with event-driven execution.',
+    es: 'Crea equipos de agentes de IA que colaboran mediante un Blackboard compartido y ejecución basada en eventos.',
+    status: { en: 'Open source', es: 'Código abierto' },
+  },
 ] as const;
 
 export const featuredProjects = projects.filter((project) => project.slug !== 'PromptDot');
@@ -78,4 +89,5 @@ export const curatedRepositories = [
   featuredProjects[2],
   featuredProjects[3],
   featuredProjects[0],
+  featuredProjects[4],
 ];

@@ -72,14 +72,40 @@ test('curated portfolio and API repository cards retain distinct stable orders a
         .locator('h3 a')
         .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href'))),
     ).toEqual(curatedRepositories.map((project) => project.url));
-    for (const project of featuredProjects)
-      await expect(featured.locator(`h3 a[href="${project.url}"]`)).toHaveCount(1);
+    for (const project of featuredProjects) {
+      const link = 'website' in project ? project.website : project.url;
+      await expect(featured.locator(`h3 a[href="${link}"]`)).toHaveCount(1);
+    }
     await expect(featured).not.toContainText('PromptDot');
     await expect(github).not.toContainText('PromptDot');
     const cards = await featured.locator('.project-card').all();
     const first = (await cards[0].boundingBox())!;
     const second = (await cards[1].boundingBox())!;
     expect(isMobile ? second.y > first.y : Math.abs(second.y - first.y) < 1).toBe(true);
+  }
+});
+
+test('Swarm appears with its artwork and links on both localized project pages', async ({
+  page,
+}) => {
+  for (const prefix of ['/', '/es/']) {
+    await page.goto(`${prefix}projects/`);
+    const card = page.locator('.project-card').filter({ hasText: 'ElBruno.MAF.Swarm' });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('h3 a')).toHaveAttribute(
+      'href',
+      'https://elbruno.github.io/ElBruno.MAF.Swarm/',
+    );
+    await expect(card.locator('.small-link')).toHaveAttribute(
+      'href',
+      'https://github.com/elbruno/ElBruno.MAF.Swarm',
+    );
+    const image = card.locator('img');
+    await expect(image).toHaveAttribute('src', '/assets/illustration/project-swarm.jpg');
+    await expect(image).toHaveJSProperty('complete', true);
+    expect(
+      await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+    ).toBeGreaterThan(0);
   }
 });
 
