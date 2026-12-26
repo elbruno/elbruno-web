@@ -112,6 +112,14 @@
       "updatedAt": "2026-12-16T12:02:56Z"
     },
     {
+      "name": "ElBruno.MAF.Swarm",
+      "url": "https://github.com/elbruno/ElBruno.MAF.Swarm",
+      "description": "Provider-independent .NET framework for collaborative Microsoft Agent Framework agents, coordinating through a shared Blackboard with event-driven execution.",
+      "language": "HTML",
+      "stars": 3,
+      "updatedAt": "2026-12-25T03:06:23Z"
+    },
+    {
       "name": "PromptDot",
       "url": "https://github.com/elbruno/PromptDot",
       "description": "A tiny, resizable desktop teleprompter that lives under your webcam. Local-first, cross-platform, and offline.",
@@ -123,7 +131,7 @@
   "fetchedAt": {
     "blog": "2026-12-24T13:45:43.226Z",
     "podcast": "2026-12-23T13:40:22.401Z",
-    "repositories": "2026-12-19T11:57:42.798Z",
+    "repositories": "2026-12-26T12:55:58.233Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
 }
