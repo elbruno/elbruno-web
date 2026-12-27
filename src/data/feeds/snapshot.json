@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/185917233",
+      "title": "NTN 614 - Un Fable en la mochila",
+      "url": "https://www.ivoox.com/ntn-614-un-fable-la-audios-mp3_rf_185917233_1.html",
+      "publishedAt": "2026-12-26T14:26:15.000Z",
+      "summary": "️ ¡Episodio cortito y con modo avión activado! ODD: decile a tu agente qué cuidar, no qué hacer ¿Claude Fable 5 en tu laptop en 2027? ♟️ El celular que ganó un torneo de ajedrez...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/185750952",
       "title": "NTN 613 - Los agentes se nos casaron y MIT para todos, menos Claude",
       "url": "https://www.ivoox.com/ntn-613-los-agentes-se-nos-audios-mp3_rf_185750952_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-612-la-ia-empezo-etiquetando-audios-mp3_rf_185654239_1.html",
       "publishedAt": "2026-12-20T19:54:13.000Z",
       "summary": "La revolución de la IA no empezó con un algoritmo genial: empezó etiquetando fotos. • Fei-Fei Li e ImageNet: sin subsidios y relegado a un póster • 49.000 personas de 167 países...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185419788",
-      "title": "NTN 611 - IA 2027: las 10 predicciones, parte 2",
-      "url": "https://www.ivoox.com/ntn-611-ia-2027-10-audios-mp3_rf_185419788_1.html",
-      "publishedAt": "2026-12-15T21:44:14.000Z",
-      "summary": "Parte 2 de las predicciones de IA para 2027: ¡las consecuencias! ¿Pincha la burbuja? ⚡ Sin luz ni memoria para tanta IA China y los modelos abiertos El día que un agente la mand...",
       "source": "podcast"
     },
     {
@@ -130,7 +130,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-24T13:45:43.226Z",
-    "podcast": "2026-12-23T13:40:22.401Z",
+    "podcast": "2026-12-27T13:07:20.474Z",
     "repositories": "2026-12-26T12:55:58.233Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
