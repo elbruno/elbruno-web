@@ -56,7 +56,13 @@ const text = carouselText[locale];
           )}
         </div>
         <figcaption class="story-caption">
-          <strong>{story.text[locale].title}</strong>
+          <strong>
+            {story.href ? (
+              <a href={story.href}>{story.text[locale].title}</a>
+            ) : (
+              story.text[locale].title
+            )}
+          </strong>
           <p>{story.text[locale].caption}</p>
         </figcaption>
       </figure>

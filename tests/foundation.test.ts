@@ -3,16 +3,20 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { inflateRawSync } from 'node:zlib';
 import sharp from 'sharp';
-import { route, translations } from '../src/i18n/index';
+import { locales, route, translations } from '../src/i18n/index';
 import { projects } from '../src/data/profile';
 import { careerEntries, selectedWork } from '../src/data/cv';
 import { bios } from '../src/data/speaking';
 import { heroStories } from '../src/data/hero-stories';
 
 test('language switching preserves every supported route', () => {
+  const expectedPrefixes = { en: '', es: 'es/', fr: 'fr/', pt: 'pt/', 'zh-CN': 'zh/' };
+  for (const locale of locales) assert.equal(route(locale), `/${expectedPrefixes[locale]}`);
   for (const page of ['', 'about', 'projects', 'speaking', 'events'] as const) {
     assert.equal(route('es', page), `/es/${page ? `${page}/` : ''}`);
     assert.equal(route('en', page), `/${page ? `${page}/` : ''}`);
+    for (const locale of ['fr', 'pt', 'zh-CN'] as const)
+      assert.equal(route(locale, page), `/${expectedPrefixes[locale]}${page ? `${page}/` : ''}`);
   }
 });
 test('translation structures have parity including array entries', () => {
@@ -23,14 +27,16 @@ test('translation structures have parity including array entries', () => {
     return typeof value;
   }
   assert.deepEqual(shape(translations.en), shape(translations.es));
+  for (const locale of ['fr', 'pt', 'zh-CN'] as const)
+    assert.deepEqual(shape(translations.en), shape(translations[locale]));
 });
 test('project descriptions preserve the verified teleprompter identity', () => {
   const prompt = projects.find((project) => project.slug === 'PromptDot')!;
   assert.match(prompt.en, /teleprompter/);
   assert.match(prompt.es, /teleprompter/);
   const bot = projects.find((project) => project.slug === 'new-year-new-bot')!;
-  assert.match(bot.status.en, /coming soon/i);
-  assert.match(bot.status.es, /próximamente/i);
+  assert.equal(bot.status.en, 'Open source');
+  assert.equal(bot.status.es, 'Código abierto');
 });
 test('CV content contains only linked, verified career facts and evidence-backed work', () => {
   assert.ok(careerEntries.length > 0);

@@ -5,6 +5,9 @@ export const foundrySeries = {
   summary: {
     en: 'A biweekly live series with C# demos and practical explorations of Microsoft Foundry, on the .NET Channel and Microsoft Reactor.',
     es: 'Una serie en vivo cada dos semanas, con demos en C# y exploraciones prácticas de Microsoft Foundry, en .NET Channel y Microsoft Reactor.',
+    fr: 'Une série en direct toutes les deux semaines avec des démos C# et des explorations pratiques de Microsoft Foundry.',
+    pt: 'Uma série ao vivo quinzenal com demonstrações em C# e explorações práticas do Microsoft Foundry.',
+    'zh-CN': '每两周一次的直播系列，通过 C# 演示和实践探索 Microsoft Foundry。',
   },
   sessions: [
     {
@@ -24,6 +27,9 @@ export const botSeries = {
   summary: {
     en: 'Three sessions, one tiny desk robot: from StackChan hardware to a .NET backend and an AI companion.',
     es: 'Tres sesiones y un pequeño robot de escritorio: de StackChan a un backend .NET y un compañero con IA.',
+    fr: 'Trois sessions et un petit robot de bureau : de StackChan à un backend .NET et un compagnon IA.',
+    pt: 'Três sessões e um pequeno robô de mesa: do StackChan a um backend .NET e um companheiro de IA.',
+    'zh-CN': '三场活动、一台小桌面机器人：从 StackChan 硬件到 .NET 后端和 AI 伙伴。',
   },
   sessions: [
     {

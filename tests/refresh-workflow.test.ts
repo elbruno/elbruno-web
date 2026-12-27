@@ -35,9 +35,11 @@ test('refresh commits hand their exact pushed SHA to deployment and unchanged co
   const work = join(directory, 'work');
   const remote = join(directory, 'remote.git');
   const output = join(directory, 'output');
+  const environment = { ...process.env, GIT_CONFIG_COUNT: '0' };
   const git = (...args: string[]) =>
     execFileSync('git', args, {
       cwd: work,
+      env: environment,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
@@ -63,7 +65,7 @@ test('refresh commits hand their exact pushed SHA to deployment and unchanged co
     const run = () =>
       execFileSync(bash, ['-e', '-c', script], {
         cwd: work,
-        env: { ...process.env, GITHUB_OUTPUT: output.replaceAll('\\', '/') },
+        env: { ...environment, GITHUB_OUTPUT: output.replaceAll('\\', '/') },
         stdio: ['ignore', 'pipe', 'pipe'],
       });
     run();

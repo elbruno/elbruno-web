@@ -19,6 +19,7 @@ The `t2i` image-editing workflow was tested on a separate copy of the official h
 The original hand-authored SVG artwork remains in place for the desk robot, project cards, game sprites and older social card. These illustrations are not portraits. The homepage now leads with an authentic StackChan photograph instead of enlarging the desk illustration; the robot remains a small playful detail.
 
 The Swarm project card uses `public/assets/illustration/project-swarm.jpg`, copied from the [ElBruno.MAF.Swarm social preview](https://github.com/elbruno/ElBruno.MAF.Swarm/blob/main/website/assets/social-preview.jpg).
+The carousel uses a WebP derivative of the same Swarm artwork. The New Year New Bot project card uses a WebP derivative of its [concept illustration](https://github.com/elbruno/new-year-new-bot/blob/main/docs/images/new-year-new-bot-concept.png), which is not a photograph of the device.
 
 ## Processing and validation
 

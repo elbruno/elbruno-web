@@ -1,8 +1,24 @@
-export type Locale = 'en' | 'es';
+import { fr as frenchMessages, pt as portugueseMessages, zh as chineseMessages } from './messages';
+
+export type Locale = 'en' | 'es' | 'fr' | 'pt' | 'zh-CN';
 export type Page = '' | 'about' | 'projects' | 'speaking' | 'events';
-export const locales: Locale[] = ['en', 'es'];
+export const locales: Locale[] = ['en', 'es', 'fr', 'pt', 'zh-CN'];
+export const localeTags: Record<Locale, string> = {
+  en: 'en',
+  es: 'es',
+  fr: 'fr',
+  pt: 'pt',
+  'zh-CN': 'zh-CN',
+};
+const localePaths: Record<Locale, string> = {
+  en: '',
+  es: 'es',
+  fr: 'fr',
+  pt: 'pt',
+  'zh-CN': 'zh',
+};
 export const route = (locale: Locale, page: Page = '') =>
-  `${locale === 'es' ? '/es/' : '/'}${page ? `${page}/` : ''}`;
+  `${localePaths[locale] ? `/${localePaths[locale]}/` : '/'}${page ? `${page}/` : ''}`;
 
 const en = {
   nav: {
@@ -284,6 +300,17 @@ const en = {
     'Use this turn-based alternative to clear bugs at your own pace. Each fix adds a point, no timer or movement required.',
   gameReady: 'Ready when you are.',
   gamePaused: 'Paused.',
+  mainNavigation: 'Main navigation',
+  language: 'Language',
+  technologies: 'Technologies',
+  updated: 'Updated',
+  snapshotRefreshed: 'Snapshot refreshed',
+  snapshotUnrecorded: 'Cached snapshot. Refresh time not recorded.',
+  channelPending: 'Channel verification pending.',
+  robotPromo: 'Tiny robot, big curiosity',
+  pageNotFound: 'page not found',
+  socialImageAlt: 'Original illustration of a friendly desktop robot in a developer workspace.',
+  deskRobotIllustrationAlt: 'Original illustrated desktop robot',
 };
 
 const es: typeof en = {
@@ -571,7 +598,47 @@ const es: typeof en = {
     'Esta alternativa por turnos permite corregir bugs a tu ritmo. Cada corrección suma un punto, sin tiempo ni movimiento.',
   gameReady: 'Todo listo para empezar.',
   gamePaused: 'En pausa.',
+  mainNavigation: 'Navegación principal',
+  language: 'Idioma',
+  technologies: 'Tecnologías',
+  updated: 'Actualizado',
+  snapshotRefreshed: 'Caché actualizada',
+  snapshotUnrecorded: 'Datos en caché. Fecha de actualización no registrada.',
+  channelPending: 'Canal pendiente de verificación.',
+  robotPromo: 'pequeño robot, gran curiosidad',
+  pageNotFound: 'página no encontrada',
+  socialImageAlt:
+    'Ilustración original de un robot amigable en un espacio de trabajo para desarrolladores.',
+  deskRobotIllustrationAlt: 'Ilustración original de un robot de escritorio',
 };
 
-export const translations = { en, es };
+type DeepPartial<T> = T extends readonly (infer U)[]
+  ? readonly DeepPartial<U>[]
+  : T extends object
+    ? { [K in keyof T]?: DeepPartial<T[K]> }
+    : T;
+
+function mergeMessages<T>(base: T, overrides: DeepPartial<T>): T {
+  if (!base || typeof base !== 'object' || Array.isArray(base)) return overrides as T;
+  const merged: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(overrides as Record<string, unknown>)) {
+    if (value === undefined) continue;
+    const original = merged[key];
+    merged[key] =
+      value &&
+      original &&
+      typeof value === 'object' &&
+      typeof original === 'object' &&
+      !Array.isArray(value) &&
+      !Array.isArray(original)
+        ? mergeMessages(original, value)
+        : value;
+  }
+  return merged as T;
+}
+
+const zh = mergeMessages(en, chineseMessages);
+const fr = mergeMessages(en, frenchMessages);
+const pt = mergeMessages(en, portugueseMessages);
+export const translations: Record<Locale, typeof en> = { en, es, fr, pt, 'zh-CN': zh };
 export const t = (locale: Locale) => translations[locale];

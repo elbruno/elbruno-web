@@ -8,7 +8,7 @@ test.beforeEach(async ({ page, isMobile }) => {
   await page.setViewportSize(isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
 });
 
-test('all six bilingual stories pair captions and photos without moving the introduction or frame', async ({
+test('all bilingual stories pair captions and photos without moving the introduction or frame', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -72,7 +72,7 @@ test('all six bilingual stories pair captions and photos without moving the intr
     await root.locator('.story-next').click();
     await expect(root).toHaveAttribute('data-active-slide', '1');
     await root.locator('.story-previous').click();
-    await expect(root).toHaveAttribute('data-active-slide', '6');
+    await expect(root).toHaveAttribute('data-active-slide', String(heroStories.length));
     await root.locator('[data-story-index="2"]').click();
     await expect(root).toHaveAttribute('data-active-slide', '3');
     await expect(root.locator('[data-story-announcement]')).toContainText(
@@ -183,7 +183,7 @@ test('keyboard controls use Enter, Space and arrows without trapping focus', asy
   const root = page.locator('[data-hero-carousel]');
   await root.locator('.story-previous').focus();
   await page.keyboard.press('Enter');
-  await expect(root).toHaveAttribute('data-active-slide', '6');
+  await expect(root).toHaveAttribute('data-active-slide', String(heroStories.length));
   await page.keyboard.press('ArrowRight');
   await expect(root).toHaveAttribute('data-active-slide', '1');
   await root.locator('.story-next').focus();
@@ -195,13 +195,13 @@ test('keyboard controls use Enter, Space and arrows without trapping focus', asy
   expect(
     await page.locator(':focus').evaluate((element) => getComputedStyle(element).outlineStyle),
   ).not.toBe('none');
-  await root.locator('[data-story-index="5"]').focus();
+  await root.locator(`[data-story-index="${heroStories.length - 1}"]`).focus();
   await page.keyboard.press('Tab');
   expect(
     await page.locator(':focus').evaluate((element) => !!element.closest('[data-hero-carousel]')),
   ).toBe(false);
   await page.keyboard.press('Shift+Tab');
-  await expect(root.locator('[data-story-index="5"]')).toBeFocused();
+  await expect(root.locator(`[data-story-index="${heroStories.length - 1}"]`)).toBeFocused();
 });
 
 test('native mobile swipes change stories while vertical gestures can still scroll', async ({
@@ -267,12 +267,12 @@ test('failed images keep the current story visible and the first image has a non
   await page.route('**/hero-speaker-new-york-*.webp', (route) => route.abort());
   await page.goto('/es/');
   const root = page.locator('[data-hero-carousel]');
-  await root.locator('.story-next').click();
+  await root.locator('[data-story-index="2"]').click();
   await expect(root.locator('[data-story-announcement]')).toHaveText(carouselText.es.unavailable);
   await expect(root).toHaveAttribute('data-active-slide', '1');
   await expect(root.locator('[data-story="maker"]')).toBeVisible();
-  await root.locator('[data-story-index="2"]').click();
-  await expect(root).toHaveAttribute('data-active-slide', '3');
+  await root.locator('[data-story-index="1"]').click();
+  await expect(root).toHaveAttribute('data-active-slide', '2');
   await page.route('**/hero-stackchan-*.webp', (route) => route.abort());
   await page.reload();
   await expect(root.locator('.story-fallback')).toBeVisible();
@@ -382,6 +382,10 @@ test('carousel works under the existing hosting CSP without third-party requests
     if (!request.url().startsWith('http://127.0.0.1:4321/')) offsite.push(request.url());
   });
   await page.route('**/*', async (route) => {
+    if (!route.request().isNavigationRequest()) {
+      await route.continue();
+      return;
+    }
     const response = await route.fetch();
     await route.fulfill({
       response,

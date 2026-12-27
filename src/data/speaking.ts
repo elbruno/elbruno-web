@@ -1,5 +1,3 @@
-import type { Locale } from '../i18n';
-
 export type BioLength = '50' | '100' | '200';
 // Drafts use only facts supplied in the project specification or verified repository descriptions.
 // Owner editorial approval is required before labeling these as approved event biographies.
@@ -29,7 +27,7 @@ Más allá del código, le interesan los pequeños robots, los experimentos con 
 
 Su sitio reúne estas facetas: un perfil profesional, proyectos construidos en público, recursos para eventos y enlaces a las publicaciones originales. El punto de partida son los ejemplos prácticos, la curiosidad compartida y las ganas de seguir explorando nuevas ideas.`;
 
-export const bios: Record<Locale, Record<BioLength, string>> = {
+export const bios: Record<'en' | 'es', Record<BioLength, string>> = {
   en: { '50': englishShort, '100': englishMedium, '200': englishLong },
   es: { '50': spanishShort, '100': spanishMedium, '200': spanishLong },
 };

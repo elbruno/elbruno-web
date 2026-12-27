@@ -55,7 +55,7 @@ test('repository selection keeps editorial order despite shuffled metadata or mi
 test('homepage curation excludes PromptDot without deleting its historical project', () => {
   assert.deepEqual(
     featuredProjects.map((project) => project.name),
-    ['New Year New Bot', 'MarkItDotNet', 'LocalEmbeddings', 'OllamaMonitor', 'ElBruno.MAF.Swarm'],
+    ['ElBruno.MAF.Swarm', 'New Year New Bot', 'OllamaMonitor', 'MarkItDotNet', 'LocalEmbeddings'],
   );
   assert.ok(projects.some((project) => project.slug === 'PromptDot'));
 });

@@ -24,6 +24,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Generate embeddings locally in .NET with ONNX Runtime and Microsoft.Extensions.AI.',
       es: 'Genera embeddings de forma local en .NET con ONNX Runtime y Microsoft.Extensions.AI.',
+      fr: 'Générez des embeddings localement en .NET avec ONNX Runtime et Microsoft.Extensions.AI.',
+      pt: 'Gere embeddings localmente em .NET com ONNX Runtime e Microsoft.Extensions.AI.',
+      'zh-CN': '使用 ONNX Runtime 和 Microsoft.Extensions.AI 在 .NET 中本地生成嵌入。',
     },
   },
   {
@@ -34,6 +37,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Run local LLM chat completions through IChatClient with ONNX Runtime GenAI.',
       es: 'Ejecuta conversaciones con LLM locales mediante IChatClient y ONNX Runtime GenAI.',
+      fr: 'Exécutez des conversations avec des LLM locaux via IChatClient et ONNX Runtime GenAI.',
+      pt: 'Execute conversas com LLMs locais por meio do IChatClient e do ONNX Runtime GenAI.',
+      'zh-CN': '通过 IChatClient 和 ONNX Runtime GenAI 运行本地 LLM 对话。',
     },
   },
   {
@@ -44,6 +50,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Generate images from text in .NET using local Stable Diffusion models and ONNX Runtime.',
       es: 'Genera imágenes a partir de texto en .NET con modelos locales de Stable Diffusion y ONNX Runtime.',
+      fr: 'Générez des images à partir de texte en .NET avec Stable Diffusion local et ONNX Runtime.',
+      pt: 'Gere imagens a partir de texto em .NET com modelos locais Stable Diffusion e ONNX Runtime.',
+      'zh-CN': '在 .NET 中使用本地 Stable Diffusion 模型和 ONNX Runtime 根据文本生成图像。',
     },
   },
   {
@@ -54,6 +63,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Convert documents to Markdown for AI pipelines, documentation and developer tools.',
       es: 'Convierte documentos a Markdown para flujos de IA, documentación y herramientas de desarrollo.',
+      fr: 'Convertissez des documents en Markdown pour les pipelines IA, la documentation et les outils de développement.',
+      pt: 'Converta documentos para Markdown em pipelines de IA, documentação e ferramentas de desenvolvimento.',
+      'zh-CN': '将文档转换为 Markdown，用于 AI 流程、文档和开发者工具。',
     },
   },
   {
@@ -64,6 +76,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Download models and other files from Hugging Face Hub with caching and progress reporting.',
       es: 'Descarga modelos y otros archivos de Hugging Face Hub con caché e información de progreso.',
+      fr: 'Téléchargez des modèles et fichiers depuis Hugging Face Hub avec cache et suivi de progression.',
+      pt: 'Baixe modelos e outros arquivos do Hugging Face Hub com cache e indicação de progresso.',
+      'zh-CN': '从 Hugging Face Hub 下载模型和其他文件，并提供缓存与进度报告。',
     },
   },
   {
@@ -74,6 +89,9 @@ export const curatedPackages: readonly CuratedPackage[] = [
     description: {
       en: 'Audio types, provider contracts and session interfaces for the ElBruno.Speech runtime.',
       es: 'Tipos de audio, contratos de proveedores e interfaces de sesión para ElBruno.Speech.',
+      fr: 'Types audio, contrats de fournisseurs et interfaces de session pour le runtime ElBruno.Speech.',
+      pt: 'Tipos de áudio, contratos de provedores e interfaces de sessão para o runtime ElBruno.Speech.',
+      'zh-CN': 'ElBruno.Speech 运行时的音频类型、提供程序契约和会话接口。',
     },
   },
 ];

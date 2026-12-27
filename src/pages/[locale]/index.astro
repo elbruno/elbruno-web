@@ -1,0 +1,16 @@
+---
+import Home from '../../components/Home.astro';
+import type { Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'fr' }, props: { locale: 'fr' } },
+    { params: { locale: 'pt' }, props: { locale: 'pt' } },
+    { params: { locale: 'zh' }, props: { locale: 'zh-CN' } },
+  ];
+}
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<Home locale={locale} />

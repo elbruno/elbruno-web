@@ -1,11 +1,13 @@
 import type { Locale } from '../i18n';
 
 export type EventType = 'conference' | 'livestream' | 'collaboration';
+type LocalizedEventText = Pick<Record<Locale, string>, 'en' | 'es'> &
+  Partial<Record<Locale, string>>;
 export type EventPhoto = {
   src: string;
   width: number;
   height: number;
-  alt: Record<Locale, string>;
+  alt: LocalizedEventText;
 };
 export type Appearance = {
   id: string;
@@ -20,7 +22,7 @@ export type Appearance = {
   recordingScope?: 'event';
   resourcesUrl?: string;
   photos?: EventPhoto[];
-  summary: Record<Locale, string>;
+  summary: LocalizedEventText;
   featured?: boolean;
 } & ({ precision: 'date' } | { precision: 'time'; end: string });
 
@@ -85,6 +87,10 @@ export function eventDate(event: Appearance, locale: Locale) {
     dateStyle: 'long',
     timeZone: event.precision === 'date' ? 'UTC' : 'America/Los_Angeles',
   }).format(new Date(event.start));
+}
+
+export function eventText(text: LocalizedEventText, locale: Locale, sourceLocale: Locale) {
+  return text[locale] ?? text[sourceLocale];
 }
 
 export function validateEvents(events: readonly Appearance[]) {

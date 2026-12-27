@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import GameDialog from '../components/GameDialog.astro';
 import ResourceLink from '../components/ResourceLink.astro';
 import { profile } from '../data/profile';
-import { route, t, type Locale, type Page } from '../i18n';
+import { localeTags, locales, route, t, type Locale, type Page } from '../i18n';
 import { indexingPolicy } from '../lib/indexing';
 interface Props {
   locale: Locale;
@@ -30,7 +30,7 @@ const schema = {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={localeTags[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,8 +41,13 @@ const schema = {
     {!notFound && (
       <>
         <link rel="canonical" href={pageUrl} />
-        <link rel="alternate" hreflang="en" href={new URL(route('en', page), Astro.site)} />
-        <link rel="alternate" hreflang="es" href={new URL(route('es', page), Astro.site)} />
+        {locales.map((language) => (
+          <link
+            rel="alternate"
+            hreflang={localeTags[language]}
+            href={new URL(route(language, page), Astro.site)}
+          />
+        ))}
         <link rel="alternate" hreflang="x-default" href={new URL(route('en', page), Astro.site)} />
       </>
     )}
@@ -50,19 +55,15 @@ const schema = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description ?? text.intro} />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_ES'} />
+    <meta
+      property="og:locale"
+      content={{ en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', 'zh-CN': 'zh_CN' }[locale]}
+    />
     <meta
       property="og:image"
       content={new URL('/assets/illustration/v02-social-art.jpg', Astro.site)}
     />
-    <meta
-      property="og:image:alt"
-      content={
-        locale === 'en'
-          ? 'Original illustration of a friendly desktop robot in a developer workspace.'
-          : 'Ilustración original de un robot amigable en un espacio de trabajo para desarrolladores.'
-      }
-    />
+    <meta property="og:image:alt" content={text.socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description ?? text.intro} />
@@ -70,14 +71,7 @@ const schema = {
       name="twitter:image"
       content={new URL('/assets/illustration/v02-social-art.jpg', Astro.site)}
     />
-    <meta
-      name="twitter:image:alt"
-      content={
-        locale === 'en'
-          ? 'A friendly desktop robot in a developer workspace.'
-          : 'Un robot amigable en un espacio de trabajo para desarrolladores.'
-      }
-    />
+    <meta name="twitter:image:alt" content={text.socialImageAlt} />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -115,10 +109,7 @@ const schema = {
         >
           <Icon name="menu" />
         </button>
-        <nav
-          id="primary-nav"
-          aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}
-        >
+        <nav id="primary-nav" aria-label={text.mainNavigation}>
           {(['about', 'projects', 'events', 'speaking'] as const).map((item) => (
             <a href={route(locale, item)} aria-current={page === item ? 'page' : undefined}>
               {text.nav[item]}
@@ -134,16 +125,24 @@ const schema = {
           </ResourceLink>
         </nav>
         <div class="header-tools">
-          <div class="language-switch" aria-label={locale === 'en' ? 'Language' : 'Idioma'}>
-            {(['en', 'es'] as const).map((lang) => (
+          <div class="language-switch" aria-label={text.language}>
+            {locales.map((lang) => (
               <a
                 href={route(lang, page)}
-                lang={lang}
-                hreflang={lang}
+                lang={localeTags[lang]}
+                hreflang={localeTags[lang]}
                 aria-current={locale === lang ? 'true' : undefined}
-                aria-label={lang === 'en' ? 'EN: English' : 'ES: Español'}
+                aria-label={
+                  {
+                    en: 'EN: English',
+                    es: 'ES: Español',
+                    fr: 'FR: Français',
+                    pt: 'PT: Português',
+                    'zh-CN': 'ZH: 简体中文',
+                  }[lang]
+                }
               >
-                {lang.toUpperCase()}
+                {{ en: 'EN', es: 'ES', fr: 'FR', pt: 'PT', 'zh-CN': '中文' }[lang]}
               </a>
             ))}
           </div>

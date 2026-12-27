@@ -1,5 +1,5 @@
 ---
-import { eventDate, eventStatus, eventYear, type Appearance } from '../lib/events';
+import { eventDate, eventStatus, eventText, eventYear, type Appearance } from '../lib/events';
 import { talkTime } from '../data/talks';
 import { t, type Locale } from '../i18n';
 import Icon from './Icon.astro';
@@ -45,14 +45,14 @@ const zone =
   <p class="talk-status" data-event-status>
     {text.eventStatus[eventStatus(event)]}
   </p>
-  <p>{event.summary[locale]}</p>
+  <p>{eventText(event.summary, locale, event.language)}</p>
   {event.photos && event.photos.length > 0 && (
     <div class="event-photos">
       {event.photos.map((photo) => (
         <a href={photo.src}>
           <img
             src={photo.src}
-            alt={photo.alt[locale]}
+            alt={eventText(photo.alt, locale, event.language)}
             width={photo.width}
             height={photo.height}
             loading="lazy"

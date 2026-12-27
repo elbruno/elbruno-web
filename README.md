@@ -1,6 +1,6 @@
 # elbruno.com
 
-Bruno on the Internet: a bilingual, static personal website built with Astro and TypeScript. The approved visual direction is in `design-reference.png`; the product specification is `ELBRUNO_COM_PROJECT_SPEC.md`.
+Bruno on the Internet: a multilingual, static personal website built with Astro and TypeScript. The approved visual direction is in `design-reference.png`; the product specification is `ELBRUNO_COM_PROJECT_SPEC.md`.
 
 ![v0.2 English homepage](docs/screenshots/v02-home-en-desktop.png)
 
@@ -25,7 +25,7 @@ npm run test:e2e
 npm run format:check
 ```
 
-`validate` runs Astro/TypeScript checks, ESLint, fixture/unit tests, snapshot validation and the production build. Playwright exercises desktop and mobile layouts, all ten content routes, both themes, event filters, clipboard controls, robot reactions, secret activation paths and game controls. Automated axe checks are not a replacement for human accessibility testing.
+`validate` runs Astro/TypeScript checks, ESLint, fixture/unit tests, snapshot validation and the production build. Playwright exercises desktop and mobile layouts, all 25 localized content routes, both themes, event filters, clipboard controls, robot reactions, secret activation paths and game controls. Automated axe checks are not a replacement for human accessibility testing.
 
 ### v0.2 baseline validation, November 4, 2026
 
@@ -43,7 +43,10 @@ See the [review reconciliation](docs/release/V07_REVIEW_RECONCILIATION.md),
 [QA results](docs/release/V07_QA_REPORT.md),
 [WordPress readiness plan](docs/release/V07_WORDPRESS_MIGRATION_READINESS.md)
 and [owner gates](docs/editorial/V07_OWNER_APPROVALS.md).
-The purple identity, six-story carousel and eight bilingual content routes remain.
+The purple identity and responsive homepage carousel present seven stories, with
+Agent Swarm in the second position. Home project cards are ordered by repository
+creation date, newest first. New Year New Bot is complete; its card uses the
+project's concept illustration, not a photograph of the hardware.
 
 `npm run build` defaults to staging: generated HTML is noindex, robots disallow
 crawling, and the SWA config includes an X-Robots-Tag. An explicitly approved
@@ -69,11 +72,12 @@ Git-ignored. Do not include source photos or official full-resolution downloads.
 
 ### v0.6 local hero carousel review
 
-The homepage hero keeps its professional introduction fixed and progressively
-enhances six bilingual stories, starting with StackChan. It supports a 6.5-second
-autoplay interval, explicit pause, hover/focus/visibility suspension, manual
-keyboard and touch navigation, reduced motion and a no-JavaScript first slide.
-The image frame and separate caption panel stay stable on mobile and desktop.
+The original v0.6 review covered six bilingual stories starting with StackChan.
+The current homepage carousel presents seven localized stories and keeps its
+professional introduction fixed. It supports a 6.5-second autoplay interval,
+explicit pause, hover/focus/visibility suspension, manual keyboard and touch
+navigation, reduced motion and a no-JavaScript first slide. The image frame and
+separate caption panel stay stable on mobile and desktop.
 
 See the [hero asset manifest](docs/hero-asset-manifest.md) for selected source
 basenames, web derivatives, privacy evidence and scoped publication approvals.
@@ -92,7 +96,8 @@ required.
 
 | Location                                       | Purpose                                                                |
 | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| `src\i18n\index.ts`                            | Typed English/Spanish UI, route equivalents                            |
+| `src\i18n\index.ts`                            | Typed UI translations and route equivalents for five languages         |
+| `src\i18n\messages.ts`                         | Simplified Chinese, French and Portuguese UI translations              |
 | `src\data\profile.ts`                          | Verified profile, project selection and social links                   |
 | `src\data\cv.ts`                               | Editable, source-linked current role and selected work                 |
 | `src\data\speaking.ts`                         | Six extended biography drafts, not served on the site or in the ZIP    |
@@ -109,11 +114,16 @@ required.
 | `docs\release\LAUNCH_RUNBOOK.md`               | Staging checks and separate migration/rollback preparation             |
 | `docs\media-usage.md`                          | Separate photo, generated art and code usage guidance                  |
 
-English routes are `/`, `/about/`, `/projects/`, `/speaking/`, `/events/`; Spanish equivalents use `/es/`. Translated pages share components rather than duplicated layouts. The language switch preserves the route. The site includes canonical URLs, language alternates, Person structured data, a sitemap and localized 404 content.
+English routes are `/`, `/about/`, `/projects/`, `/speaking/` and `/events/`.
+Spanish uses `/es/`, French `/fr/`, Portuguese `/pt/`, and Simplified Chinese
+`/zh/`. The language switch preserves the current route. Translated pages share
+components and include language alternates and sitemap entries.
 
 Events separates upcoming appearances from a reverse-chronological archive, with
-year/type filters and a usable no-JavaScript list. Only independently verified
-public facts belong in `src/data/events.ts` or its existing `src/data/talks.ts` source.
+year/type filters and a usable no-JavaScript list. Interface text, event status
+and dates follow the selected language; event names and summaries remain in
+their original verified event language. Only independently verified public facts
+belong in `src/data/events.ts` or its existing `src/data/talks.ts` source.
 Home and Speaking show upcoming events and selected past appearances, plus a
 link to the complete curated directory. New historical candidates are reviewed
 locally before any publication. The owner approved the expanded catalogue and

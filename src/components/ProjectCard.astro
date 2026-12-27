@@ -8,6 +8,7 @@ interface Props {
 }
 const { project, locale } = Astro.props;
 const projectLink = 'website' in project ? project.website : project.url;
+const text = t(locale);
 ---
 
 <article class="card project-card">
@@ -20,7 +21,15 @@ const projectLink = 'website' in project ? project.website : project.url;
         height="630"
         loading="lazy"
       />
-    ) : project.art === 'bot' || project.art === 'prompt' ? (
+    ) : project.art === 'bot' ? (
+      <img
+        src="/assets/illustration/project-new-year-new-bot.webp"
+        alt=""
+        width="960"
+        height="540"
+        loading="lazy"
+      />
+    ) : project.art === 'prompt' ? (
       <img
         src={`/assets/illustration/project-${project.art}.svg`}
         alt=""
@@ -49,7 +58,7 @@ const projectLink = 'website' in project ? project.website : project.url;
       </a>
     </h3>
     <p>{project[locale]}</p>
-    <ul class="tags" aria-label={locale === 'en' ? 'Technologies' : 'Tecnologías'}>
+    <ul class="tags" aria-label={text.technologies}>
       {project.tags.map((tag) => (
         <li>{tag}</li>
       ))}

@@ -42,11 +42,7 @@ const formatDate = (date: string) =>
   new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date));
 const freshness = (source: 'blog' | 'podcast' | 'youtube' | 'repositories') => {
   const date = snapshot.fetchedAt?.[source];
-  return date
-    ? `${locale === 'en' ? 'Snapshot refreshed' : 'Caché actualizada'}: ${formatDate(date)}`
-    : locale === 'en'
-      ? 'Cached snapshot. Refresh time not recorded.'
-      : 'Datos en caché. Fecha de actualización no registrada.';
+  return date ? `${text.snapshotRefreshed}: ${formatDate(date)}` : text.snapshotUnrecorded;
 };
 ---
 
@@ -93,7 +89,7 @@ const freshness = (source: 'blog' | 'podcast' | 'youtube' | 'repositories') => {
         </div>
         {repo.updatedAt && (
           <time datetime={repo.updatedAt}>
-            {locale === 'en' ? 'Updated' : 'Actualizado'} {formatDate(repo.updatedAt)}
+            {text.updated} {formatDate(repo.updatedAt)}
           </time>
         )}
       </article>
@@ -163,14 +159,7 @@ const freshness = (source: 'blog' | 'podcast' | 'youtube' | 'repositories') => {
       {entries.length === 0 && (
         <p class="empty-state">
           {text.empty}
-          {!section.url && (
-            <span>
-              {' '}
-              {locale === 'en'
-                ? 'Channel verification pending.'
-                : 'Canal pendiente de verificación.'}
-            </span>
-          )}
+          {!section.url && <span> {text.channelPending}</span>}
         </p>
       )}
     </section>

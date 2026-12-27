@@ -554,6 +554,8 @@ nav a[aria-current] {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
+  width: min(100%, 316px);
 }
 .story-controls .icon-button,
 .story-indicator {

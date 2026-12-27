@@ -4,6 +4,7 @@ import feeds from '../../src/data/feeds/snapshot.json' with { type: 'json' };
 import { heroStories } from '../../src/data/hero-stories';
 import { selectFeedEntries } from '../../src/lib/feeds/select';
 import { validateSnapshot, type Snapshot } from '../../src/lib/feeds/model';
+import { localeTags, locales, route } from '../../src/i18n';
 
 validateSnapshot(feeds);
 const feedSnapshot: Snapshot = feeds;
@@ -109,6 +110,55 @@ test('Swarm appears with its artwork and links on both localized project pages',
   }
 });
 
+test('the latest project and completed robot have artwork and working links', async ({ page }) => {
+  for (const prefix of ['/', '/es/']) {
+    await page.goto(prefix);
+    const carousel = page.locator('[data-hero-carousel]');
+    await carousel.locator('[data-story-index="1"]').click();
+    const latest = carousel.locator('.story-slide:not([hidden])');
+    await expect(latest).toHaveAttribute('data-story', 'swarm');
+    await expect(latest.locator('figcaption a')).toHaveAttribute(
+      'href',
+      'https://elbruno.github.io/ElBruno.MAF.Swarm/',
+    );
+    const robot = page.locator('#featured-projects .project-card').filter({
+      hasText: 'New Year New Bot',
+    });
+    await expect(robot.locator('img')).toHaveAttribute(
+      'src',
+      '/assets/illustration/project-new-year-new-bot.webp',
+    );
+    await expect(robot).not.toContainText(prefix === '/' ? 'Coming soon' : 'Próximamente');
+  }
+});
+
+test('all supported locales render every page, language links, and localized carousel content', async ({
+  page,
+}) => {
+  for (const locale of locales) {
+    for (const routePage of ['', 'about', 'projects', 'speaking', 'events'] as const) {
+      const path = route(locale, routePage);
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', localeTags[locale]);
+      for (const language of locales)
+        await expect(page.locator(`link[hreflang="${localeTags[language]}"]`)).toHaveAttribute(
+          'href',
+          `https://elbruno.com${route(language, routePage)}`,
+        );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+    await page.goto(route(locale));
+    const carousel = page.locator('[data-hero-carousel]');
+    await carousel.locator('[data-story-index="1"]').click();
+    await expect(carousel.locator('.story-slide:not([hidden]) strong')).toHaveText(
+      heroStories[1].text[locale].title,
+    );
+  }
+});
+
 test('every slide fills its frame with a photograph or illustration and embeds all controls above its caption', async ({
   page,
 }) => {
@@ -134,7 +184,10 @@ test('every slide fills its frame with a photograph or illustration and embeds a
           ratio: box.width / box.height,
         };
       }),
-    ).toMatchObject({ filled: index !== 2, ratio: expect.closeTo(16 / 11, 2) });
+    ).toMatchObject({
+      filled: heroStories[index].id !== 'developer',
+      ratio: expect.closeTo(16 / 11, 2),
+    });
     const bounds = (await frame.boundingBox())!;
     for (const control of await root.locator('button').all()) {
       const box = (await control.boundingBox())!;
