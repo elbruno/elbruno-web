@@ -80,6 +80,30 @@
   ],
   "repositories": [
     {
+      "name": "ElBruno.MAF.Swarm",
+      "url": "https://github.com/elbruno/ElBruno.MAF.Swarm",
+      "description": "Provider-independent .NET framework for collaborative Microsoft Agent Framework agents, coordinating through a shared Blackboard with event-driven execution.",
+      "language": "HTML",
+      "stars": 3,
+      "updatedAt": "2026-12-25T03:06:23Z"
+    },
+    {
+      "name": "new-year-new-bot",
+      "url": "https://github.com/elbruno/new-year-new-bot",
+      "description": "A coming-soon project exploring an AI desk companion with M5Stack StackChan and .NET.",
+      "language": "C++",
+      "stars": 10,
+      "updatedAt": "2026-12-16T12:02:56Z"
+    },
+    {
+      "name": "ElBruno.OllamaMonitor",
+      "url": "https://github.com/elbruno/ElBruno.OllamaMonitor",
+      "description": "A tiny Windows system tray tool to monitor your local Ollama runtime.",
+      "language": "C#",
+      "stars": 14,
+      "updatedAt": "2026-12-08T10:57:21Z"
+    },
+    {
       "name": "ElBruno.MarkItDotNet",
       "url": "https://github.com/elbruno/ElBruno.MarkItDotNet",
       "description": ".NET library that converts file formats to Markdown for AI pipelines",
@@ -96,30 +120,6 @@
       "updatedAt": "2026-11-21T10:25:17Z"
     },
     {
-      "name": "ElBruno.OllamaMonitor",
-      "url": "https://github.com/elbruno/ElBruno.OllamaMonitor",
-      "description": "A tiny Windows system tray tool to monitor your local Ollama runtime.",
-      "language": "C#",
-      "stars": 14,
-      "updatedAt": "2026-12-08T10:57:21Z"
-    },
-    {
-      "name": "new-year-new-bot",
-      "url": "https://github.com/elbruno/new-year-new-bot",
-      "description": "A coming-soon project exploring an AI desk companion with M5Stack StackChan and .NET.",
-      "language": "C++",
-      "stars": 10,
-      "updatedAt": "2026-12-16T12:02:56Z"
-    },
-    {
-      "name": "ElBruno.MAF.Swarm",
-      "url": "https://github.com/elbruno/ElBruno.MAF.Swarm",
-      "description": "Provider-independent .NET framework for collaborative Microsoft Agent Framework agents, coordinating through a shared Blackboard with event-driven execution.",
-      "language": "HTML",
-      "stars": 3,
-      "updatedAt": "2026-12-25T03:06:23Z"
-    },
-    {
       "name": "PromptDot",
       "url": "https://github.com/elbruno/PromptDot",
       "description": "A tiny, resizable desktop teleprompter that lives under your webcam. Local-first, cross-platform, and offline.",
@@ -131,7 +131,7 @@
   "fetchedAt": {
     "blog": "2026-12-24T13:45:43.226Z",
     "podcast": "2026-12-27T13:07:20.474Z",
-    "repositories": "2026-12-26T12:55:58.233Z",
+    "repositories": "2026-12-28T16:29:43.677Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
 }
