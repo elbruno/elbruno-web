@@ -6,6 +6,14 @@
   },
   "entries": [
     {
+      "id": "http://brunocapuano.wordpress.com/?p=43881",
+      "title": "🐝 What Happens When Your AI Agents Live in Different .NET Services?",
+      "url": "https://brunocapuano.wordpress.com/2026/12/28/ai-agent-swarm-distributed-dotnet-services/",
+      "publishedAt": "2026-12-28T21:30:55.000Z",
+      "summary": "My AI agents wrote about a durable Blackboard. Mine lives in memory. I followed one task claim through four .NET services in Aspire and found the bee that started it all.",
+      "source": "blog"
+    },
+    {
       "id": "http://brunocapuano.wordpress.com/?p=43862",
       "title": "🐝 4 AI Agents, 21 Model Calls and 44,995 Tokens. Let’s Open Aspire!",
       "url": "https://brunocapuano.wordpress.com/2026/12/23/ai-agent-swarm-aspire-genai-traces-dotnet/",
@@ -22,12 +30,12 @@
       "source": "blog"
     },
     {
-      "id": "http://brunocapuano.wordpress.com/?p=43822",
-      "title": "#DotNet – Fixing “Missing required parameter: model” with Microsoft Foundry and Microsoft.Extensions.AI",
-      "url": "https://brunocapuano.wordpress.com/2026/12/19/dotnet-fixing-missing-required-parameter-model-with-microsoft-foundry-and-microsoft-extensions-ai/",
-      "publishedAt": "2026-12-20T01:33:57.000Z",
-      "summary": "I’m working on a new open-source project to orchestrate AI Agent Swarms using Microsoft Agent Framework, Microsoft Foundry and .NET 11. Everything was working great with my simu...",
-      "source": "blog"
+      "id": "https://www.ivoox.com/185991731",
+      "title": "NTN 615 - Lean: el lenguaje de programación de la IA",
+      "url": "https://www.ivoox.com/ntn-615-lean-lenguaje-de-audios-mp3_rf_185991731_1.html",
+      "publishedAt": "2026-12-28T20:37:33.000Z",
+      "summary": "¡La IA ayudó a demostrar Riemann en 17 millones de líneas! ¿Y quién la entiende? Qué es Lean, el lenguaje que le toma examen a la IA ️ 1976: cuatro colores y una sala dividida L...",
+      "source": "podcast"
     },
     {
       "id": "https://www.ivoox.com/185917233",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-613-los-agentes-se-nos-audios-mp3_rf_185750952_1.html",
       "publishedAt": "2026-12-22T15:09:04.000Z",
       "summary": "️ ¡Episodio cortito, con boda incluida! GPT-6.3 Astra y Opus 5.6 Agentes de OpenAI que dejan un chip para casarse Los candados de Anthropic MITNC, la licencia anti-Claude Fuente...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185654239",
-      "title": "NTN 612 - ️ La IA empezó etiquetando perros",
-      "url": "https://www.ivoox.com/ntn-612-la-ia-empezo-etiquetando-audios-mp3_rf_185654239_1.html",
-      "publishedAt": "2026-12-20T19:54:13.000Z",
-      "summary": "La revolución de la IA no empezó con un algoritmo genial: empezó etiquetando fotos. • Fei-Fei Li e ImageNet: sin subsidios y relegado a un póster • 49.000 personas de 167 países...",
       "source": "podcast"
     },
     {
@@ -129,8 +129,8 @@
     }
   ],
   "fetchedAt": {
-    "blog": "2026-12-24T13:45:43.226Z",
-    "podcast": "2026-12-27T13:07:20.474Z",
+    "blog": "2026-12-29T14:57:25.410Z",
+    "podcast": "2026-12-29T14:57:25.670Z",
     "repositories": "2026-12-28T16:29:43.677Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
