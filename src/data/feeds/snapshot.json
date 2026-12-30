@@ -30,10 +30,10 @@
       "source": "blog"
     },
     {
-      "id": "https://www.ivoox.com/185991731",
+      "id": "https://www.ivoox.com/186044288",
       "title": "NTN 615 - Lean: el lenguaje de programación de la IA",
-      "url": "https://www.ivoox.com/ntn-615-lean-lenguaje-de-audios-mp3_rf_185991731_1.html",
-      "publishedAt": "2026-12-28T20:37:33.000Z",
+      "url": "https://www.ivoox.com/ntn-615-lean-lenguaje-de-audios-mp3_rf_186044288_1.html",
+      "publishedAt": "2026-12-29T19:05:10.000Z",
       "summary": "¡La IA ayudó a demostrar Riemann en 17 millones de líneas! ¿Y quién la entiende? Qué es Lean, el lenguaje que le toma examen a la IA ️ 1976: cuatro colores y una sala dividida L...",
       "source": "podcast"
     },
@@ -130,7 +130,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-29T14:57:25.410Z",
-    "podcast": "2026-12-29T14:57:25.670Z",
+    "podcast": "2026-12-30T14:13:47.530Z",
     "repositories": "2026-12-28T16:29:43.677Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
