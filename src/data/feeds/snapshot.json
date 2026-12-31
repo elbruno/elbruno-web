@@ -85,7 +85,7 @@
       "description": "Provider-independent .NET framework for collaborative Microsoft Agent Framework agents, coordinating through a shared Blackboard with event-driven execution.",
       "language": "HTML",
       "stars": 3,
-      "updatedAt": "2026-12-25T03:06:23Z"
+      "updatedAt": "2026-12-30T21:45:59Z"
     },
     {
       "name": "new-year-new-bot",
@@ -116,8 +116,8 @@
       "url": "https://github.com/elbruno/elbruno.localembeddings",
       "description": ".NET library for local embedding generation using ONNX and Microsoft.Extensions.AI",
       "language": "C#",
-      "stars": 47,
-      "updatedAt": "2026-11-21T10:25:17Z"
+      "stars": 48,
+      "updatedAt": "2026-12-31T04:46:04Z"
     },
     {
       "name": "PromptDot",
@@ -131,7 +131,7 @@
   "fetchedAt": {
     "blog": "2026-12-29T14:57:25.410Z",
     "podcast": "2026-12-30T14:13:47.530Z",
-    "repositories": "2026-12-28T16:29:43.677Z",
+    "repositories": "2026-12-31T14:26:20.141Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
 }
