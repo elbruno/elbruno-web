@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import ResourceLink from './ResourceLink.astro';
 import rawSnapshot from '../data/feeds/snapshot.json';
 import { validateSnapshot, type Snapshot } from '../lib/feeds/model';
-import { profile } from '../data/profile';
+import { profile, projects } from '../data/profile';
 import { selectRepositories } from '../lib/repositories';
 import { feedExcerpt } from '../lib/feeds/parse';
 import { selectFeedEntries } from '../lib/feeds/select';
@@ -12,6 +12,8 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const beta = Astro.url.pathname.startsWith('/beta/');
+const botDescription = projects.find((project) => project.slug === 'new-year-new-bot')?.[locale];
 validateSnapshot(rawSnapshot);
 const snapshot: Snapshot = rawSnapshot;
 const text = t(locale);
@@ -72,7 +74,11 @@ const freshness = (source: 'blog' | 'podcast' | 'youtube' | 'repositories') => {
             <Icon name="arrow" size={17} />
           </a>
         </h3>
-        {repo.description && <p>{repo.description}</p>}
+        {beta && repo.name === 'new-year-new-bot' ? (
+          <p>{botDescription}</p>
+        ) : (
+          repo.description && <p>{repo.description}</p>
+        )}
         <div class="repo-meta">
           {repo.language && (
             <span>

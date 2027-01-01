@@ -10,6 +10,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const text = t(locale);
+const beta = Astro.url.pathname.startsWith('/beta/');
 const now = Date.now();
 const upcoming = selectEvents(events, { view: 'upcoming' }, now);
 const pastHighlights = selectEvents(
@@ -30,7 +31,7 @@ const pastHighlights = selectEvents(
       <h2>{text.eventsTitle}</h2>
       <p>{text.eventsDescription}</p>
     </div>
-    <a class="small-link" href={route(locale, 'events')}>
+    <a class="small-link" href={route(locale, 'events', beta)}>
       {text.allEventsLink}
       <Icon name="arrow" size={17} />
     </a>

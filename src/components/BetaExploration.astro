@@ -1,0 +1,168 @@
+---
+const categories = [
+  {
+    name: 'AI agents',
+    links: [
+      { name: 'Agent Swarm', href: 'https://elbruno.github.io/ElBruno.MAF.Swarm/' },
+      { name: 'OpenClawNet', href: 'https://github.com/elbruno/openclawnet' },
+      { name: 'graphify-dotnet', href: 'https://github.com/elbruno/graphify-dotnet' },
+    ],
+  },
+  {
+    name: 'Local AI',
+    links: [
+      { name: 'LocalEmbeddings', href: 'https://github.com/elbruno/elbruno.localembeddings' },
+      { name: 'LocalLLMs', href: 'https://github.com/elbruno/ElBruno.LocalLLMs' },
+      { name: 'QwenTTS', href: 'https://github.com/elbruno/ElBruno.QwenTTS' },
+    ],
+  },
+  {
+    name: 'Robotics',
+    links: [{ name: 'New Year, New Bot', href: 'https://aka.ms/newyearnewbot' }],
+  },
+  {
+    name: 'Developer tools',
+    links: [
+      { name: 'MarkItDotNet', href: 'https://github.com/elbruno/ElBruno.MarkItDotNet' },
+      { name: 'OllamaMonitor', href: 'https://github.com/elbruno/ElBruno.OllamaMonitor' },
+    ],
+  },
+];
+---
+
+<div lang="en" class="beta-exploration">
+  <section class="section" id="beta-stories">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Building in public</p>
+        <h2>From an idea to something you can explore</h2>
+        <p>Two projects that bring together AI, .NET, and learning out loud.</p>
+      </div>
+    </div>
+    <div class="beta-stories">
+      <article class="card beta-story">
+        <img
+          src="/assets/illustration/project-swarm-hero.webp"
+          alt="Bee agents collaborating around a shared board."
+          width="960"
+          height="504"
+          loading="lazy"
+        />
+        <div>
+          <h3>Agent Swarm</h3>
+          <p>
+            Agents share work, messages, and tasks through a Blackboard. Explore the interactive
+            simulation, framework, and samples.
+          </p>
+          <p>
+            <a href="https://elbruno.github.io/ElBruno.MAF.Swarm/#simulation">Try the simulation</a>{' '}
+            · <a href="https://github.com/elbruno/ElBruno.MAF.Swarm">Source</a> ·{' '}
+            <a href="https://brunocapuano.wordpress.com/2026/12/21/ai-agent-swarm-dotnet-microsoft-agent-framework/">
+              Article
+            </a>
+          </p>
+        </div>
+      </article>
+      <article class="card beta-story">
+        <img
+          src="/assets/illustration/project-new-year-new-bot.webp"
+          alt="Concept illustration of a small desk robot."
+          width="960"
+          height="540"
+          loading="lazy"
+        />
+        <div>
+          <h3>New Year, New Bot</h3>
+          <p>
+            Explore a StackChan desk companion and its .NET backend through code and hands-on
+            sessions. The image is concept art, not a photograph.
+          </p>
+          <p>
+            <a href="https://aka.ms/newyearnewbot">Project and series</a> ·{' '}
+            <a href="https://github.com/elbruno/new-year-new-bot">Source</a> ·{' '}
+            <a href="https://www.youtube.com/watch?v=7EXrTrcJ7zA">Watch the session</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="beta-topics">
+    <div class="section-heading">
+      <div>
+        <h2>Explore by topic</h2>
+        <p>Find a project, article, or demo to start building.</p>
+      </div>
+    </div>
+    <div class="skills-grid">
+      {categories.map((category) => (
+        <article class="card beta-topic">
+          <h3>{category.name}</h3>
+          <ul>
+            {category.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.name}</a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section" id="beta-learn">
+    <div class="section-heading">
+      <div>
+        <h2>Learn by building</h2>
+        <p>Follow a topic across code, articles, and recordings.</p>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <article class="card beta-topic">
+        <h3>Build AI agents with .NET</h3>
+        <p>
+          <a href="https://elbruno.github.io/ElBruno.MAF.Swarm/#simulation">Demo</a> ·{' '}
+          <a href="https://github.com/elbruno/ElBruno.MAF.Swarm">Code</a> ·{' '}
+          <a href="https://brunocapuano.wordpress.com/2026/12/21/ai-agent-swarm-dotnet-microsoft-agent-framework/">
+            Article
+          </a>
+        </p>
+      </article>
+      <article class="card beta-topic">
+        <h3>Give an agent a face</h3>
+        <p>
+          <a href="https://aka.ms/newyearnewbot">Series</a> ·{' '}
+          <a href="https://github.com/elbruno/new-year-new-bot">Code</a> ·{' '}
+          <a href="https://www.youtube.com/watch?v=7EXrTrcJ7zA">Talk</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<style>
+  .beta-stories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+  }
+  .beta-story {
+    overflow: hidden;
+  }
+  .beta-story img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+  }
+  .beta-story div,
+  .beta-topic {
+    padding: 22px;
+  }
+  .beta-story p,
+  .beta-topic p {
+    margin-top: 12px;
+  }
+  .beta-topic ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+</style>

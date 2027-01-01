@@ -28,7 +28,7 @@ function initialize() {
   let touchFire = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sprite = new Image();
-  sprite.src = '/assets/game/sprites.svg';
+  sprite.src = `${location.pathname.startsWith('/beta/') ? '/beta' : ''}/assets/game/sprites.svg`;
   const start = dialog.querySelector<HTMLButtonElement>('[data-game-start]')!;
 
   function announce() {

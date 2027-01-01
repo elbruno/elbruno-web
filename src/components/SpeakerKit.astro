@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const text = t(locale);
 const officialHeadshotUrl = new URL(
-  '/downloads/speaker/21-11%20Bruno%20Headshot%20for%20Msft.jpg',
+  `${Astro.url.pathname.startsWith('/beta/') ? '/beta' : ''}/downloads/speaker/21-11%20Bruno%20Headshot%20for%20Msft.jpg`,
   Astro.site,
 ).href;
 const photos = [

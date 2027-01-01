@@ -17,6 +17,7 @@ interface Props {
 }
 const { locale, featured = false } = Astro.props;
 const text = t(locale);
+const beta = Astro.url.pathname.startsWith('/beta/');
 validatePackageSnapshot(rawSnapshot);
 const packages = displayedPackages(rawSnapshot, featured);
 const showCards = featured ? packages.length >= 2 : packages.length > 0;
@@ -31,7 +32,7 @@ const stale = stalePackages(rawSnapshot);
       <p>{text.packagesIntro}</p>
     </div>
     {featured && (
-      <a class="small-link" href={`${route(locale, 'projects')}#libraries`}>
+      <a class="small-link" href={`${route(locale, 'projects', beta)}#libraries`}>
         {text.allLibraries}
         <Icon name="arrow" size={17} />
       </a>

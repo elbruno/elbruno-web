@@ -17,8 +17,8 @@ const localePaths: Record<Locale, string> = {
   pt: 'pt',
   'zh-CN': 'zh',
 };
-export const route = (locale: Locale, page: Page = '') =>
-  `${localePaths[locale] ? `/${localePaths[locale]}/` : '/'}${page ? `${page}/` : ''}`;
+export const route = (locale: Locale, page: Page = '', beta = false) =>
+  `${beta ? '/beta' : ''}${localePaths[locale] ? `/${localePaths[locale]}/` : '/'}${page ? `${page}/` : ''}`;
 
 const en = {
   nav: {

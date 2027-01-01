@@ -119,6 +119,13 @@ Spanish uses `/es/`, French `/fr/`, Portuguese `/pt/`, and Simplified Chinese
 `/zh/`. The language switch preserves the current route. Translated pages share
 components and include language alternates and sitemap entries.
 
+The `/beta/` subtree contains a complete copy of the site in all five languages,
+with additional English-language topic navigation, project stories and learning
+paths. It is marked noindex and excluded from the sitemap. Build output includes
+its own assets under `/beta/`, so it can be deployed alongside the existing site.
+The repository's Azure workflow targets preview; the domain receiving a deployment
+depends on the Azure app configuration. No DNS or WordPress changes are included.
+
 Events separates upcoming appearances from a reverse-chronological archive, with
 year/type filters and a usable no-JavaScript list. Interface text, event status
 and dates follow the selected language; event names and summaries remain in

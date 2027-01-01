@@ -8,7 +8,7 @@ export default defineConfig({
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
-      filter: (page) => !/\/404(?:\/|\.html)?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(?:404(?:\/|\.html)?|beta(?:\/|$))/.test(new URL(page).pathname),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh-CN' },

@@ -1,0 +1,27 @@
+---
+import Home from '../../components/Home.astro';
+import ProfessionalPage from '../../components/ProfessionalPage.astro';
+import type { Locale, Page } from '../../i18n';
+
+export function getStaticPaths() {
+  const languages = [
+    { path: '', locale: 'en' },
+    { path: 'es', locale: 'es' },
+    { path: 'fr', locale: 'fr' },
+    { path: 'pt', locale: 'pt' },
+    { path: 'zh', locale: 'zh-CN' },
+  ] as const;
+  const pages = ['about', 'projects', 'speaking', 'events'] as const;
+  return languages.flatMap(({ path, locale }) => [
+    ...(path ? [{ params: { slug: path }, props: { locale, page: '' as const } }] : []),
+    ...pages.map((page) => ({
+      params: { slug: [path, page].filter(Boolean).join('/') },
+      props: { locale, page },
+    })),
+  ]);
+}
+
+const { locale, page } = Astro.props as { locale: Locale; page: Page };
+---
+
+{page ? <ProfessionalPage locale={locale} page={page} /> : <Home locale={locale} />}

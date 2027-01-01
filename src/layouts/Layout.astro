@@ -15,7 +15,8 @@ interface Props {
 }
 const { locale, page = '', title, description, notFound = false } = Astro.props;
 const text = t(locale);
-const pageUrl = new URL(route(locale, page), Astro.site);
+const beta = Astro.url.pathname.startsWith('/beta/');
+const pageUrl = new URL(route(locale, page, beta), Astro.site);
 const fullTitle = title ? `${title} | elbruno.com` : `${text.hello} | elbruno.com`;
 const { noindex } = indexingPolicy(import.meta.env.SITE_ENV, import.meta.env.SITE_ORIGIN);
 const schema = {
@@ -37,8 +38,8 @@ const schema = {
     <title>{fullTitle}</title>
     <meta name="description" content={description ?? text.intro} />
     <meta name="theme-color" content="#6336b5" />
-    {(notFound || noindex) && <meta name="robots" content="noindex" />}
-    {!notFound && (
+    {(notFound || noindex || beta) && <meta name="robots" content="noindex" />}
+    {!notFound && !beta && (
       <>
         <link rel="canonical" href={pageUrl} />
         {locales.map((language) => (
@@ -97,7 +98,7 @@ const schema = {
           >
             <Icon name="terminal" size={23} />
           </button>
-          <a href={route(locale)} aria-label={`elbruno.com: ${text.home}`}>
+          <a href={route(locale, '', beta)} aria-label={`elbruno.com: ${text.home}`}>
             elbruno<span>.com</span>
           </a>
         </div>
@@ -111,7 +112,7 @@ const schema = {
         </button>
         <nav id="primary-nav" aria-label={text.mainNavigation}>
           {(['about', 'projects', 'events', 'speaking'] as const).map((item) => (
-            <a href={route(locale, item)} aria-current={page === item ? 'page' : undefined}>
+            <a href={route(locale, item, beta)} aria-current={page === item ? 'page' : undefined}>
               {text.nav[item]}
             </a>
           ))}
@@ -128,7 +129,7 @@ const schema = {
           <div class="language-switch" aria-label={text.language}>
             {locales.map((lang) => (
               <a
-                href={route(lang, page)}
+                href={route(lang, page, beta)}
                 lang={localeTags[lang]}
                 hreflang={localeTags[lang]}
                 aria-current={locale === lang ? 'true' : undefined}
@@ -163,7 +164,7 @@ const schema = {
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <a class="footer-brand" href={route(locale)}>
+          <a class="footer-brand" href={route(locale, '', beta)}>
             elbruno.com
           </a>
           <p>{text.footer}</p>

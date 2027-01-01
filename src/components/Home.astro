@@ -8,6 +8,7 @@ import ResourceLink from './ResourceLink.astro';
 import Talks from './Talks.astro';
 import HeroCarousel from './HeroCarousel.astro';
 import LatestPodcast from './LatestPodcast.astro';
+import BetaExploration from './BetaExploration.astro';
 import { profile, featuredProjects } from '../data/profile';
 import { route, t, type Locale } from '../i18n';
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const text = t(locale);
+const beta = Astro.url.pathname.startsWith('/beta/');
 ---
 
 <Layout locale={locale}>
@@ -34,16 +36,25 @@ const text = t(locale);
           <span class="hero-period">.</span>
         </h1>
         <p class="role">{text.role}</p>
-        <p class="hero-description">{text.intro}</p>
+        <p class="hero-description">
+          {beta && locale === 'en'
+            ? 'Practical AI agents, local models, and .NET projects you can build and learn from.'
+            : text.intro}
+        </p>
         <div class="actions">
-          <a class="button primary" href={route(locale, 'projects')}>
+          <a class="button primary" href={route(locale, 'projects', beta)}>
             <Icon name="code" />
             {text.explore}
           </a>
-          <a class="button secondary" href={route(locale, 'speaking')}>
+          <a class="button secondary" href={route(locale, 'speaking', beta)}>
             <Icon name="mic" size={19} />
             {text.speaker}
           </a>
+          {beta && (
+            <a class="button secondary" href="#beta-learn" lang="en">
+              Learn with demos
+            </a>
+          )}
         </div>
         <ResourceLink class="hero-blog" href={profile.blog} locale={locale}>
           {text.readBlog}
@@ -60,7 +71,7 @@ const text = t(locale);
         <p class="eyebrow">Bruno Capuano</p>
         <h2>{text.seconds}</h2>
         <p>{text.secondsText}</p>
-        <a class="small-link" href={route(locale, 'about')}>
+        <a class="small-link" href={route(locale, 'about', beta)}>
           {text.more}
           <Icon name="arrow" size={17} />
         </a>
@@ -104,7 +115,7 @@ const text = t(locale);
           </h2>
           <p>{text.buildingSub}</p>
         </div>
-        <a class="small-link" href={route(locale, 'projects')}>
+        <a class="small-link" href={route(locale, 'projects', beta)}>
           {text.allProjects}
           <Icon name="arrow" size={17} />
         </a>
@@ -115,6 +126,7 @@ const text = t(locale);
         ))}
       </div>
     </section>
+    {beta && <BetaExploration />}
     <PackageSection locale={locale} featured />
     <section class="split-promos section">
       <article class="promo speaking-promo">
@@ -124,7 +136,7 @@ const text = t(locale);
           </span>
           <h2>{text.speaking}</h2>
           <p>{text.speakingText}</p>
-          <a class="button secondary" href={route(locale, 'speaking')}>
+          <a class="button secondary" href={route(locale, 'speaking', beta)}>
             {text.speakerKit}
             <Icon name="arrow" size={18} />
           </a>

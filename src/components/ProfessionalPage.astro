@@ -7,6 +7,7 @@ import PackageSection from './PackageSection.astro';
 import ResourceLink from './ResourceLink.astro';
 import Talks from './Talks.astro';
 import Events from './Events.astro';
+import BetaExploration from './BetaExploration.astro';
 import { profile, projects } from '../data/profile';
 import { careerEntries, selectedWork } from '../data/cv';
 import { route, t, type Locale, type Page } from '../i18n';
@@ -16,6 +17,7 @@ interface Props {
 }
 const { locale, page } = Astro.props;
 const text = t(locale);
+const beta = Astro.url.pathname.startsWith('/beta/');
 const headings = {
   about: text.aboutTitle,
   projects: text.projectsTitle,
@@ -49,18 +51,18 @@ const descriptions = {
             <p>{text.bio2}</p>
             <p>
               {text.speakingSummary}{' '}
-              <a href={`${route(locale, 'speaking')}#sessions`}>{text.sessionDetails}</a>
+              <a href={`${route(locale, 'speaking', beta)}#sessions`}>{text.sessionDetails}</a>
             </p>
             <p>
               {text.aboutLibraries}{' '}
-              <a href={`${route(locale, 'projects')}#libraries`}>{text.allLibraries}</a>
+              <a href={`${route(locale, 'projects', beta)}#libraries`}>{text.allLibraries}</a>
             </p>
             <div class="actions">
               <a class="button primary" href={profile.linkedin}>
                 {text.connect}
                 <Icon name="arrow" size={18} />
               </a>
-              <a class="button secondary" href={route(locale, 'speaking')}>
+              <a class="button secondary" href={route(locale, 'speaking', beta)}>
                 {text.speakerKit}
               </a>
             </div>
@@ -231,6 +233,7 @@ const descriptions = {
             GitHub <Icon name="arrow" size={17} />
           </a>
         </section>
+        {beta && <BetaExploration />}
         <PackageSection locale={locale} />
       </>
     )}
@@ -240,6 +243,22 @@ const descriptions = {
           <Talks locale={locale} />
         </div>
         <SpeakerKit locale={locale} />
+        {beta && (
+          <section class="section" lang="en">
+            <h2>Speaking and community</h2>
+            <p>
+              Explore sessions on AI agents, .NET, local AI, and robotics. For speaking and
+              community conversations, connect with Bruno on LinkedIn.
+            </p>
+            <p>
+              <a href="https://www.youtube.com/watch?v=7EXrTrcJ7zA">Watch the .NET Conf session</a>
+              {' · '}
+              <a href="https://aka.ms/netfoundry-bt">.NET + Foundry series</a>
+              {' · '}
+              <a href={profile.linkedin}>Connect on LinkedIn</a>
+            </p>
+          </section>
+        )}
       </>
     )}
   </div>

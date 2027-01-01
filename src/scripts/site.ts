@@ -47,7 +47,7 @@ robot?.addEventListener('click', () => {
   robot.dataset.expression = String(robotClicks % 4);
   const image = robot.querySelector('img');
   if (image)
-    image.src = `/assets/robot/${['desk-robot', 'curious', 'surprised', 'sleeping'][robotClicks % 4]}.svg`;
+    image.src = `${location.pathname.startsWith('/beta/') ? '/beta' : ''}/assets/robot/${['desk-robot', 'curious', 'surprised', 'sleeping'][robotClicks % 4]}.svg`;
 });
 
 let gameModule: Promise<typeof import('../lib/game/invaders')> | undefined;
