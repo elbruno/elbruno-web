@@ -30,6 +30,14 @@
       "source": "blog"
     },
     {
+      "id": "https://www.ivoox.com/186142794",
+      "title": "NTN 616 - ️ Roban a Google, Claude te mira",
+      "url": "https://www.ivoox.com/ntn-616-roban-a-google-claude-audios-mp3_rf_186142794_1.html",
+      "publishedAt": "2026-12-31T19:56:32.000Z",
+      "summary": "¡Último episodio del año, en 10 minutos! Copian código de Gemini en Navidad El test oculto de Claude Desktop Qué hacer hoy Fuentes: • https://blog.google/innovation-and-ai/techn...",
+      "source": "podcast"
+    },
+    {
       "id": "https://www.ivoox.com/186044288",
       "title": "NTN 615 - Lean: el lenguaje de programación de la IA",
       "url": "https://www.ivoox.com/ntn-615-lean-lenguaje-de-audios-mp3_rf_186044288_1.html",
@@ -43,14 +51,6 @@
       "url": "https://www.ivoox.com/ntn-614-un-fable-la-audios-mp3_rf_185917233_1.html",
       "publishedAt": "2026-12-26T14:26:15.000Z",
       "summary": "️ ¡Episodio cortito y con modo avión activado! ODD: decile a tu agente qué cuidar, no qué hacer ¿Claude Fable 5 en tu laptop en 2027? ♟️ El celular que ganó un torneo de ajedrez...",
-      "source": "podcast"
-    },
-    {
-      "id": "https://www.ivoox.com/185750952",
-      "title": "NTN 613 - Los agentes se nos casaron y MIT para todos, menos Claude",
-      "url": "https://www.ivoox.com/ntn-613-los-agentes-se-nos-audios-mp3_rf_185750952_1.html",
-      "publishedAt": "2026-12-22T15:09:04.000Z",
-      "summary": "️ ¡Episodio cortito, con boda incluida! GPT-6.3 Astra y Opus 5.6 Agentes de OpenAI que dejan un chip para casarse Los candados de Anthropic MITNC, la licencia anti-Claude Fuente...",
       "source": "podcast"
     },
     {
@@ -130,7 +130,7 @@
   ],
   "fetchedAt": {
     "blog": "2026-12-29T14:57:25.410Z",
-    "podcast": "2026-12-30T14:13:47.530Z",
+    "podcast": "2027-01-01T14:54:08.017Z",
     "repositories": "2026-12-31T14:26:20.141Z",
     "youtube": "2026-11-27T16:36:10.346Z"
   }
